@@ -1,6 +1,6 @@
-# AUREA Sentinel · Manual de usuario (borrador)
+# AUREA Sentinel · Manual de usuario
 
-Borrador del Sprint 3 (T18). Explica, rol por rol, lo que ya se puede hacer en la aplicación. Las ventanas del Auditor y del Administrador llegan en el Sprint 4 (T19) y este manual se completará entonces (T20).
+Explica, rol por rol, lo que se puede hacer en la aplicación.
 
 ---
 
@@ -16,8 +16,8 @@ Borrador del Sprint 3 (T18). Explica, rol por rol, lo que ya se puede hacer en l
 |---|---|---|
 | Supervisor | `laura.mendez@cn-valdecierzo.es` (área A1) | Su área, su equipo y sus tareas |
 | Técnico | `diego.paredes@cn-valdecierzo.es` (depende de Laura) | Solo los sensores que le han asignado y sus tareas |
-| Auditor | `beatriz.lara@cn-valdecierzo.es` | Datos agregados y el registro de auditoría (Sprint 4) |
-| Administrador | `alvaro.campos@cn-valdecierzo.es` | Cuentas, sensores y umbrales (Sprint 4) |
+| Auditor | `beatriz.lara@cn-valdecierzo.es` | Datos agregados y el registro de auditoría |
+| Administrador | `alvaro.campos@cn-valdecierzo.es` | Cuentas, sensores y umbrales |
 
 **En todas las ventanas** se ve arriba a la derecha **quién eres y tu rol**, y abajo, en la barra azul, tu usuario, tu área y cuánto falta para que caduque la sesión.
 
@@ -34,7 +34,7 @@ Borrador del Sprint 3 (T18). Explica, rol por rol, lo que ya se puede hacer en l
 
 **Si algo falla** el mensaje es siempre el mismo, para no dar pistas a nadie. Tras **5 fallos seguidos** la cuenta se bloquea **15 minutos**.
 
-**La sesión caduca sola** (Supervisor y Auditor 15 min, Técnico 30 min, Administrador 10 min) y vuelve a la pantalla de acceso. Para salir antes, **Cerrar sesión** en el pie del menú.
+**La sesión caduca sola** (Supervisor y Auditor 15 min, Técnico 30 min, Administrador 10 min) y vuelve a la pantalla de acceso. Para salir antes, **Cerrar sesión** en el pie del menú (en pantallas pequeñas, el menú enseña solo los iconos y ese es el último).
 
 **¿No tienes cuenta?** En la pantalla de acceso, **Registrarse**. La cuenta queda **pendiente** hasta que el Administrador la apruebe.
 
@@ -105,20 +105,53 @@ La aplicación comprueba los datos antes de enviarlos y el servidor los vuelve a
 
 ---
 
-## 5. Auditor (Sprint 4)
+## 5. Auditor
 
-La ventana del Auditor llega en el Sprint 4 (T19). Lo que hará ya funciona en el servidor y está probado (T16 y T18):
+### 5.1 Cumplimiento
 
-- **Consultar el registro de auditoría** completo, con los nombres ocultos («Usuario n.º 12 · Supervisor»).
-- **Verificar la cadena**: cada evento guarda la huella del anterior; si alguien cambia o borra un evento, la verificación dice cuál.
-- **Exportar a CSV firmado** e indicar si la cadena está íntegra. La firma permite comprobar después que nadie ha tocado el archivo, y cada exportación queda, a su vez, en el registro.
-- **Ver las incidencias** de toda la central en solo lectura y sin nombres.
+![Cumplimiento](manual/10_cumplimiento.png)
+
+- **Cinco indicadores**: cuentas con segundo factor, inicios de sesión fallidos, lecturas rechazadas, cambios de configuración e integridad del registro.
+- **Disponibilidad del dato por área**: porcentaje de lecturas válidas de las últimas 24 horas. El Auditor ve datos agregados, no los valores en directo.
+- **Exportar evidencias** guarda el registro de auditoría en un CSV firmado.
+
+### 5.2 Registro de auditoría
+
+![Registro de auditoría](manual/11_registro.png)
+
+- Todos los eventos, con los nombres ocultos («Usuario n.º 12»). Se puede buscar por acción o recurso y filtrar por resultado.
+- **Verificar de nuevo** comprueba la cadena: cada evento guarda la huella del anterior y, si alguien cambia o borra uno, la verificación dice cuál.
+- **Exportar CSV firmado**: la firma permite comprobar después que nadie ha tocado el archivo. Cada exportación queda, a su vez, en el registro.
+
+### 5.3 Histórico de sensores
+
+El mismo histórico del Supervisor, con los sensores de las 9 áreas y sin exportar a CSV.
 
 ---
 
-## 6. Administrador (Sprint 4)
+## 6. Administrador
 
-La ventana del Administrador llega en el Sprint 4 (T19): aprobar, bloquear y editar cuentas, asignar técnicos a supervisores y gestionar sensores y umbrales. Mientras tanto, el Administrador ya puede consultar **sus propios eventos** del registro de auditoría desde el servidor.
+### 6.1 Usuarios y roles
+
+![Usuarios y roles](manual/12_usuarios.png)
+
+- **Solicitudes pendientes**: las cuentas que se han registrado. **Aprobar** las activa; **Rechazar** pide el motivo.
+- **Vínculos Supervisor → Técnicos** de cada área.
+- **Cuentas**: se filtran por rol o por nombre. **+ Nueva cuenta** crea una y **Editar** cambia el rol, el área, el supervisor o el estado (activa o bloqueada). Los dos piden otra vez tu **código de 6 dígitos**.
+
+### 6.2 Sensores y umbrales
+
+![Sensores y umbrales](manual/13_sensores.png)
+
+1. Pulsa un sensor de la tabla.
+2. Cambia los umbrales y escribe el **motivo** (10 caracteres como mínimo).
+3. Pulsa **Guardar cambios** y escribe tu código de 6 dígitos. El cambio aparece en el historial del sensor y en el registro de auditoría.
+
+**+ Alta de sensor** añade uno nuevo.
+
+### 6.3 Mi actividad
+
+Tus propios eventos en el registro de auditoría. Verificar la cadena y exportarla es cosa del Auditor.
 
 ---
 
