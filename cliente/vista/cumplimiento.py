@@ -58,6 +58,7 @@ class VistaCumplimiento(QWidget):
         cab.addWidget(etiqueta("Controles evaluados (30 días)", "H2"))
         cab.addStretch(1)
         self.boton_exportar = QPushButton("Exportar evidencias (CSV firmado)")
+        self.boton_exportar.setObjectName("Secundario")
         cab.addWidget(self.boton_exportar)
         cj2.addLayout(cab)
         self.tabla_eventos = tabla(["DÍA", "LOGIN FALLIDO", "MFA FALLIDO", "LECTURA RECHAZADA", "CAMBIO CONFIG."])

@@ -1,7 +1,7 @@
 """Ventana 12 · Administrador · Usuarios y roles (mockup 12): solicitudes, vínculos y cuentas."""
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (QButtonGroup, QComboBox, QDialog, QDialogButtonBox, QFrame, QGridLayout, QHBoxLayout,
-                               QLabel, QLineEdit, QPushButton, QScrollArea, QTableWidgetItem, QVBoxLayout, QWidget)
+                               QHeaderView, QLabel, QLineEdit, QPushButton, QScrollArea, QTableWidgetItem, QVBoxLayout, QWidget)
 
 from . import estilos
 from .componentes import etiqueta
@@ -10,6 +10,7 @@ from .reautenticacion import DialogoReautenticacion
 
 ROLES = [("supervisor", "Supervisor"), ("tecnico", "Técnico de campo"), ("auditor", "Auditor AUREA"),
         ("administrador", "Administrador")]
+NOMBRE_ROL = {"supervisor": "Supervisor", "tecnico": "Técnico", "auditor": "Auditor", "administrador": "Administrador"}
 AREAS = [f"A{i}" for i in range(1, 10)]
 COLUMNAS_CUENTAS = ["USUARIO", "ROL", "ÁREA", "DEPENDE DE", "MFA", "ESTADO", ""]
 COLOR_ESTADO_CUENTA = {"activo": estilos.EN_RANGO, "pendiente": estilos.AVISO, "bloqueado": estilos.ALARMA,
@@ -31,7 +32,7 @@ class TarjetaSolicitud(QFrame):
         fila = QHBoxLayout(self)
         fila.setContentsMargins(12, 10, 12, 10)
         datos_fila = QVBoxLayout()
-        titulo = QLabel(f"<b>{s['nombre']}</b> · solicita {s['rol'].capitalize()}")
+        titulo = QLabel(f"<b>{s['nombre']}</b> · solicita {NOMBRE_ROL[s['rol']]}")
         datos_fila.addWidget(titulo)
         detalle = (f"Área {s['area']}" if s.get("area") else "") + \
                  (f" · supervisor {s['supervisor']}" if s.get("supervisor") else "")
@@ -42,15 +43,17 @@ class TarjetaSolicitud(QFrame):
         boton_aprobar.setObjectName("Primario")
         boton_aprobar.clicked.connect(lambda: self.aprobar.emit(self.usuario_id))
         boton_rechazar = QPushButton("Rechazar")
+        boton_rechazar.setObjectName("Secundario")
         boton_rechazar.clicked.connect(lambda: self.rechazar.emit(self.usuario_id))
         fila.addWidget(boton_aprobar)
         fila.addWidget(boton_rechazar)
 
 
 class DialogoCuenta(QDialog):
-    """Alta o edición de una cuenta. En edición no se piden nombre/correo/contraseña (ya existen)."""
+    """Alta o edición de una cuenta. En edición no se piden nombre/correo/contraseña (ya existen) y el resto sale
+    con lo que tiene la cuenta, para no cambiarle el rol sin querer."""
 
-    def __init__(self, supervisores: list[dict], editar: bool = False, parent=None):
+    def __init__(self, supervisores: list[dict], editar: bool = False, parent=None, cuenta: dict | None = None):
         super().__init__(parent)
         self.setWindowTitle("Editar cuenta" if editar else "Nueva cuenta")
         self._editar = editar
@@ -84,6 +87,11 @@ class DialogoCuenta(QDialog):
             self.estado.addItem("Sin cambios", None)
             self.estado.addItem("Activo", "activo")
             self.estado.addItem("Bloqueado", "bloqueado")
+        if cuenta:
+            self.setWindowTitle(f"Editar cuenta · {cuenta['nombre']}")
+            self.rol.setCurrentIndex(self.rol.findData(cuenta["rol"]))
+            self.area.setCurrentIndex(max(0, self.area.findData(cuenta["area"])))
+            self.supervisor.setCurrentIndex(max(0, self.supervisor.findText(cuenta["supervisor"] or "—")))
         self.rol.currentIndexChanged.connect(self._actualizar_visibilidad)
         self._actualizar_visibilidad()
 
@@ -172,7 +180,10 @@ class VistaUsuarios(QWidget):
         for clave, texto in (("", "Todas"), ("supervisor", "Supervisores"), ("tecnico", "Técnicos"),
                              ("auditor", "Auditores"), ("administrador", "Administradores")):
             boton = QPushButton(texto)
+            boton.setObjectName("Secundario")
             boton.setCheckable(True)
+            boton.setStyleSheet("QPushButton { min-height: 30px; padding: 0 12px; }"
+                                " QPushButton:checked { background: %s; color: white; }" % estilos.AZUL)
             boton.clicked.connect(lambda _=False, c=clave: self._al_filtrar())
             self._grupo_filtro.addButton(boton)
             self._filtros[clave] = boton
@@ -181,7 +192,7 @@ class VistaUsuarios(QWidget):
         cab2.addStretch(1)
         self.campo_busqueda = QLineEdit()
         self.campo_busqueda.setPlaceholderText("Buscar por nombre o correo")
-        self.campo_busqueda.setMaximumWidth(220)
+        self.campo_busqueda.setFixedWidth(200)
         self.campo_busqueda.returnPressed.connect(self._al_filtrar)
         cab2.addWidget(self.campo_busqueda)
         self.boton_nueva = QPushButton("+ Nueva cuenta")
@@ -190,6 +201,11 @@ class VistaUsuarios(QWidget):
         cab2.addWidget(self.boton_nueva)
         cj_cu.addLayout(cab2)
         self.tabla = tabla(COLUMNAS_CUENTAS)
+        self.tabla.setMinimumHeight(300)                  # unas 7 cuentas a la vista también en pantallas pequeñas
+        cabecera = self.tabla.horizontalHeader()
+        for columna, ancho in ((5, 150), (6, 80)):        # son widgets: no cuentan para el ajuste automático
+            cabecera.setSectionResizeMode(columna, QHeaderView.ResizeMode.Fixed)
+            self.tabla.setColumnWidth(columna, ancho)
         cj_cu.addWidget(self.tabla)
         caja.addWidget(marco_cu)
         caja.addStretch(1)
@@ -250,7 +266,7 @@ class VistaUsuarios(QWidget):
         self.tabla.setRowCount(len(cuentas))
         for fila, c in enumerate(cuentas):
             self.tabla.setItem(fila, 0, QTableWidgetItem(f"{c['nombre']} · {c['correo']}"))
-            self.tabla.setItem(fila, 1, QTableWidgetItem(c["rol"].capitalize()))
+            self.tabla.setItem(fila, 1, QTableWidgetItem(NOMBRE_ROL[c["rol"]]))
             self.tabla.setItem(fila, 2, QTableWidgetItem(c["area"] or "—"))
             self.tabla.setItem(fila, 3, QTableWidgetItem(c["supervisor"] or "—"))
             self.tabla.setItem(fila, 4, QTableWidgetItem("Sí" if c["mfa"] else "No"))
@@ -258,6 +274,7 @@ class VistaUsuarios(QWidget):
             self.tabla.setCellWidget(fila, 5, pildora(f"● {TEXTO_ESTADO_CUENTA[estado]}", COLOR_ESTADO_CUENTA[estado],
                                                       FONDO_ESTADO_CUENTA[estado]))
             boton = QPushButton("Editar")
+            boton.setObjectName("Enlace")
             boton.clicked.connect(lambda _=False, i=c["id"]: self._editar_cuenta(i))
             self.tabla.setCellWidget(fila, 6, boton)
             self.tabla.setRowHeight(fila, 38)
@@ -265,10 +282,14 @@ class VistaUsuarios(QWidget):
     def poner_supervisores(self, supervisores: list[dict]) -> None:
         self._supervisores = supervisores
 
+    def filtro_actual(self) -> tuple[str, str]:
+        """Rol y texto elegidos, para que el refresco automático no los deshaga."""
+        return next(c for c, b in self._filtros.items() if b.isChecked()), self.campo_busqueda.text().strip()
+
     # ── Internos ──
     def _al_filtrar(self) -> None:
-        rol = next(c for c, b in self._filtros.items() if b.isChecked())
-        self.buscar.emit(rol, "", self.campo_busqueda.text().strip())
+        rol, texto = self.filtro_actual()
+        self.buscar.emit(rol, "", texto)
 
     def _pedir_rechazo(self, usuario_id: int) -> None:
         from PySide6.QtWidgets import QInputDialog
@@ -289,7 +310,8 @@ class VistaUsuarios(QWidget):
             self.crear_cuenta.emit(datos, codigo)
 
     def _editar_cuenta(self, usuario_id: int) -> None:
-        dialogo = DialogoCuenta(self._supervisores, editar=True, parent=self)
+        cuenta = next(c for c in self._cuentas if c["id"] == usuario_id)
+        dialogo = DialogoCuenta(self._supervisores, editar=True, parent=self, cuenta=cuenta)
         if dialogo.exec() != QDialog.DialogCode.Accepted:
             return
         codigo = DialogoReautenticacion.pedir_codigo(self)
