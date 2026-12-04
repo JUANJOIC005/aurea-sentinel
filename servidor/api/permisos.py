@@ -40,6 +40,15 @@ PERMISOS: dict[tuple[str, str], dict[str, str]] = {
     ("auditoria", "ver"): {"auditor": "todo", "administrador": "propias"},
     ("auditoria", "verificar"): {"auditor": "todo"},
     ("auditoria", "exportar"): {"auditor": "todo"},
+    # Sprint 4 (T19): Auditor y Administrador
+    ("cumplimiento", "ver"): {"auditor": "todo"},
+    ("cuentas", "ver"): {"administrador": "todo"},
+    ("cuentas", "aprobar"): {"administrador": "todo"},
+    ("cuentas", "crear"): {"administrador": "todo"},
+    ("cuentas", "editar"): {"administrador": "todo"},
+    ("vinculos", "ver"): {"administrador": "todo"},
+    ("sensores", "editar"): {"administrador": "todo"},
+    ("sensores", "crear"): {"administrador": "todo"},
 }
 
 
