@@ -117,6 +117,58 @@ class ClienteApi:
     def crear_incidencia(self, datos: dict) -> dict:
         return self._llamar("POST", "/incidencias", json=datos)
 
+    # ── Registro de auditoría (Sprint 3 · T16; ventana 11, Sprint 4 · T19) ──
+    def auditoria_eventos(self, desde: str | None = None, hasta: str | None = None, accion: str | None = None,
+                          resultado: str | None = None, limite: int = 200) -> list[dict]:
+        return self._llamar("GET", "/auditoria/eventos", params=_sin_vacios(
+            desde=desde, hasta=hasta, accion=accion, resultado=resultado, limite=limite))["eventos"]
+
+    def auditoria_verificar(self) -> dict:
+        return self._llamar("GET", "/auditoria/verificar")
+
+    def auditoria_exportar(self) -> bytes:
+        return self._llamar("GET", "/auditoria/exportar", crudo=True)
+
+    # ── Cumplimiento, Auditor (Sprint 4 · T19, ventana 10) ──
+    def cumplimiento_resumen(self) -> dict:
+        return self._llamar("GET", "/cumplimiento/resumen")
+
+    # ── Sensores, inventario de solo lectura (Auditor y Administrador) ──
+    def sensores_inventario(self) -> list[dict]:
+        return self._llamar("GET", "/sensores")["sensores"]
+
+    # ── Administrador (Sprint 4 · T19, ventanas 12 y 13) ──
+    def admin_cuentas(self, rol: str | None = None, estado: str | None = None, busqueda: str | None = None) -> list[dict]:
+        return self._llamar("GET", "/admin/cuentas",
+                            params=_sin_vacios(rol=rol, estado=estado, busqueda=busqueda))["cuentas"]
+
+    def admin_solicitudes(self) -> list[dict]:
+        return self._llamar("GET", "/admin/solicitudes")["solicitudes"]
+
+    def admin_aprobar(self, usuario_id: int, datos: dict | None = None) -> dict:
+        return self._llamar("POST", f"/admin/cuentas/{usuario_id}/aprobar", json=datos or {})
+
+    def admin_rechazar(self, usuario_id: int, motivo: str) -> dict:
+        return self._llamar("POST", f"/admin/cuentas/{usuario_id}/rechazar", json={"motivo": motivo})
+
+    def admin_crear_cuenta(self, datos: dict) -> dict:
+        return self._llamar("POST", "/admin/cuentas", json=datos)
+
+    def admin_editar_cuenta(self, usuario_id: int, datos: dict) -> dict:
+        return self._llamar("PATCH", f"/admin/cuentas/{usuario_id}", json=datos)
+
+    def admin_vinculos(self) -> dict:
+        return self._llamar("GET", "/admin/vinculos")["areas"]
+
+    def admin_crear_sensor(self, datos: dict) -> dict:
+        return self._llamar("POST", "/admin/sensores", json=datos)
+
+    def admin_sensor_historial(self, tag: str) -> list[dict]:
+        return self._llamar("GET", f"/admin/sensores/{tag}/historial")["cambios"]
+
+    def admin_editar_umbrales(self, tag: str, datos: dict) -> dict:
+        return self._llamar("PATCH", f"/admin/sensores/{tag}/umbrales", json=datos)
+
     def salud(self) -> bool:
         try:
             self._llamar("GET", "/salud")
