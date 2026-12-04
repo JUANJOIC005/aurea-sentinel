@@ -20,6 +20,7 @@ class ControladorAdministrador(QObject):
         self.usuarios = VistaUsuarios()
         self.sensores = VistaSensoresAdmin()
         self.registro = VistaRegistroAuditoria("Mi actividad", "Tus propios eventos en el registro de auditoría.")
+        self.registro.solo_consulta()
         ventana.registrar_vista("usuarios", self.usuarios)
         ventana.registrar_vista("sensores", self.sensores)
         ventana.registrar_vista("registro", self.registro)
@@ -29,13 +30,11 @@ class ControladorAdministrador(QObject):
         self.usuarios.rechazar.connect(self.rechazar_cuenta)
         self.usuarios.crear_cuenta.connect(self.crear_cuenta)
         self.usuarios.editar_cuenta.connect(self.editar_cuenta)
-        self.usuarios.buscar.connect(self.refrescar_cuentas)
+        self.usuarios.buscar.connect(lambda *_: self.refrescar_usuarios())
         self.sensores.elegido.connect(self.elegir_sensor)
         self.sensores.guardar.connect(self.guardar_umbrales)
         self.sensores.crear.connect(self.crear_sensor)
-        self.registro.buscar.connect(lambda _t: self.refrescar_registro())
-        self.registro.verificar.connect(self.refrescar_registro)
-        self.registro.exportar.connect(self.exportar_registro)
+        self.registro.buscar.connect(self.refrescar_registro)
         ventana.seccion_elegida.connect(self._al_cambiar_de_seccion)
 
         self._sensor_actual: str | None = None
@@ -64,7 +63,8 @@ class ControladorAdministrador(QObject):
             self.refrescar_registro()
 
     # ── Usuarios y roles (ventana 12) ──
-    def refrescar_usuarios(self, rol: str = "", _estado: str = "", busqueda: str = "") -> None:
+    def refrescar_usuarios(self) -> None:
+        rol, busqueda = self.usuarios.filtro_actual()
         try:
             solicitudes = self.api.admin_solicitudes()
             cuentas = self.api.admin_cuentas(rol=rol or None, busqueda=busqueda or None)
@@ -77,9 +77,6 @@ class ControladorAdministrador(QObject):
         self.usuarios.poner_cuentas(cuentas)
         self.usuarios.poner_vinculos(vinculos)
         self.usuarios.poner_supervisores([c for c in self.api.admin_cuentas(rol="supervisor")])
-
-    def refrescar_cuentas(self, rol: str, estado: str, busqueda: str) -> None:
-        self.refrescar_usuarios(rol, estado, busqueda)
 
     def aprobar_cuenta(self, usuario_id: int) -> None:
         try:
@@ -166,23 +163,13 @@ class ControladorAdministrador(QObject):
         self.sensores.mostrar_resultado(True, "Umbrales actualizados. El cambio queda en el registro de auditoría.")
 
     # ── Mi actividad (ventana 11) ──
-    def refrescar_registro(self) -> None:
+    def refrescar_registro(self, texto: str = "") -> None:
         try:
-            eventos = self.api.auditoria_eventos()
+            eventos = self.api.auditoria_eventos(resultado=self.registro.filtro_actual())
         except (ErrorApi, ErrorConexion) as error:
             self._fallo(self.registro, error)
             return
         self.registro.mostrar_error(None)
-        self.registro.poner_eventos(eventos)
-        try:
-            self.registro.poner_integridad(self.api.auditoria_verificar())
-        except (ErrorApi, ErrorConexion):
-            pass
-
-    def exportar_registro(self) -> None:
-        try:
-            self.api.auditoria_exportar()
-        except ErrorApi as error:
-            self.registro.mostrar_error(error.mensaje)
-        except ErrorConexion:
-            self.registro.mostrar_error(SIN_CONEXION.format(servidor=self.api.servidor))
+        texto = texto.lower()
+        self.registro.poner_eventos([e for e in eventos if texto in e["accion"].lower()
+                                     or texto in (e["recurso"] or "").lower()])

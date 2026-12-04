@@ -29,6 +29,7 @@ class ControladorAuditor(QObject):
 
         self.cumplimiento = VistaCumplimiento()
         self.sensores = VistaHistorico()
+        self.sensores.boton_csv.hide()               # el Auditor no exporta histórico de sensores
         self.registro = VistaRegistroAuditoria("Registro de auditoría",
                                               "Eventos encadenados por hash SHA-256 · identidades seudonimizadas (RGPD)")
         ventana.registrar_vista("cumplimiento", self.cumplimiento)
@@ -38,7 +39,6 @@ class ControladorAuditor(QObject):
 
         self.cumplimiento.boton_exportar.clicked.connect(self.exportar_registro)
         self.sensores.consultar.connect(self.consultar_historico)
-        self.sensores.exportar.connect(lambda _p=None: None)   # el auditor no exporta histórico de sensores
         self.registro.buscar.connect(self.refrescar_registro)
         self.registro.verificar.connect(self.verificar_registro)
         self.registro.exportar.connect(self.exportar_registro)
@@ -89,6 +89,7 @@ class ControladorAuditor(QObject):
             return
         self._etiquetas = [s["tag"] for s in sensores]
         self.sensores.poner_sensores(sensores)
+        self.sensores.aplicar()                      # se abre ya con datos
 
     def consultar_historico(self, parametros: dict) -> None:
         vista = self.sensores
@@ -96,6 +97,8 @@ class ControladorAuditor(QObject):
         try:
             principal = self.api.historico(parametros["tag"], parametros["horas"] or 24, parametros["desde"],
                                            parametros["hasta"])
+            comparado = (self.api.historico(parametros["comparar"], parametros["horas"] or 24, parametros["desde"],
+                                            parametros["hasta"]) if parametros["comparar"] else None)
         except ErrorApi as error:
             vista.mostrar_error(error.mensaje)
             return
@@ -104,7 +107,7 @@ class ControladorAuditor(QObject):
             return
         finally:
             vista.ocupado(False)
-        vista.poner_resultado(principal, None)
+        vista.poner_resultado(principal, comparado)
 
     # ── Registro de auditoría (ventana 11) ──
     def refrescar_registro(self, texto: str, _resultado=None, _texto2: str = "") -> None:

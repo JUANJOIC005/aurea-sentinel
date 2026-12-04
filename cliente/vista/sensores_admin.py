@@ -181,6 +181,7 @@ class VistaSensoresAdmin(QWidget):
         caja.addLayout(self.historial)
         self.sin_historial = etiqueta("Sin cambios registrados todavía.", "Suave")
         caja.addWidget(self.sin_historial)
+        caja.addStretch(1)
         return marco
 
     # ── Lo que el controlador ofrece ──
@@ -206,7 +207,7 @@ class VistaSensoresAdmin(QWidget):
         u = sensor["umbrales"]
         self.titulo_sensor.setText(f"Editar umbrales · {sensor['tag']}")
         self.subtitulo_sensor.setText(f"{sensor['nombre']} · {sensor['area']['codigo']} {sensor['area']['nombre']}"
-                                     f" · mm/rango físico {datos.numero(sensor['min_fisico'])}–"
+                                     f" · rango físico {datos.numero(sensor['min_fisico'])}–"
                                      f"{datos.numero(sensor['max_fisico'])} {sensor['unidad']}")
         for spin, valor in ((self.alarma_bajo, u["alarma_bajo"]), (self.aviso_bajo, u["aviso_bajo"]),
                            (self.aviso_alto, u["aviso_alto"]), (self.alarma_alto, u["alarma_alto"])):

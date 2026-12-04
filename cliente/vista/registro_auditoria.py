@@ -46,6 +46,7 @@ class VistaRegistroAuditoria(QWidget):
         self.texto_banner = QLabel()
         bl.addWidget(self.texto_banner, 1)
         self.boton_verificar = QPushButton("Verificar de nuevo")
+        self.boton_verificar.setObjectName("Secundario")
         self.boton_verificar.clicked.connect(self.verificar)
         bl.addWidget(self.boton_verificar)
         caja.addWidget(self.banner)
@@ -55,6 +56,7 @@ class VistaRegistroAuditoria(QWidget):
         cab.addWidget(etiqueta(titulo, "H2"))
         cab.addStretch(1)
         self.boton_exportar = QPushButton("Exportar CSV firmado")
+        self.boton_exportar.setObjectName("Secundario")
         self.boton_exportar.clicked.connect(self.exportar)
         cab.addWidget(self.boton_exportar)
         cj.addLayout(cab)
@@ -70,6 +72,7 @@ class VistaRegistroAuditoria(QWidget):
             self.filtro_resultado.addItem(clave.capitalize(), clave)
         self.filtro_resultado.currentIndexChanged.connect(lambda _i: self.buscar.emit(self.campo_busqueda.text()))
         boton_buscar = QPushButton("Buscar")
+        boton_buscar.setObjectName("Secundario")
         boton_buscar.clicked.connect(lambda: self.buscar.emit(self.campo_busqueda.text().strip()))
         filtros.addWidget(self.campo_busqueda, 1)
         filtros.addWidget(self.filtro_resultado)
@@ -80,6 +83,11 @@ class VistaRegistroAuditoria(QWidget):
         cj.addWidget(self.tabla)
         caja.addWidget(marco)
         caja.addStretch(1)
+
+    def solo_consulta(self) -> None:
+        """El Administrador ve sus eventos, pero verificar la cadena y exportarla es cosa del Auditor."""
+        self.banner.hide()
+        self.boton_exportar.hide()
 
     def filtro_actual(self) -> str | None:
         return self.filtro_resultado.currentData()
