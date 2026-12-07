@@ -25,6 +25,11 @@ _TRAZOS = {
     "aviso": '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
     "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     "reloj": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "arriba": '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    "abajo": '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    "izquierda": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    "derecha": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "camara": '<rect x="2" y="7" width="14" height="9" rx="2"/><path d="M16 10l5-3v9l-5-3"/><path d="M6 16v4h6"/>',
 }
 
 
