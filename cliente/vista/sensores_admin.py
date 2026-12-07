@@ -107,7 +107,7 @@ class VistaSensoresAdmin(QWidget):
         self.boton_alta.clicked.connect(self._alta_sensor)
         cab.addWidget(self.boton_alta)
         cj.addLayout(cab)
-        cj.addWidget(etiqueta("Inventario completo de los 36 sensores de las 9 áreas.", "Suave"))
+        cj.addWidget(etiqueta("Inventario completo de los 40 sensores de las 9 áreas.", "Suave"))
         self.tabla = tabla(COLUMNAS_SENSORES)
         self.tabla.cellClicked.connect(lambda fila_, _col: self.elegido.emit(self._tags[fila_]))
         cj.addWidget(self.tabla)
