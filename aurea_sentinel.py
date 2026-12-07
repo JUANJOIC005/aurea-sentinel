@@ -1,7 +1,7 @@
 """Punto de entrada del ejecutable: abre la aplicación, o el simulador con --simulador.
 
     AUREA Sentinel.exe                      # la aplicación
-    AUREA Sentinel.exe --simulador          # genera lecturas de los 36 sensores (acepta --intervalo, --ciclos…)
+    AUREA Sentinel.exe --simulador          # genera lecturas de los 40 sensores (acepta --intervalo, --ciclos…)
 """
 import sys
 

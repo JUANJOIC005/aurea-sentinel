@@ -35,9 +35,9 @@ Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrit
 | T19 | Sergio (servidor) y Juan José (ventanas) | Auditor y Administrador | Hecha y fusionada en `develop` el 04/12/2026 (pull request #73). Servidor: aprobar y rechazar cuentas, crear y editar cuentas, vínculos Supervisor–Técnico, alta de sensores, edición de umbrales con justificación e historial, y el panel de cumplimiento del Auditor. Ventanas: usuarios, sensores, reautenticación, registro de auditoría y cumplimiento. 58 pruebas |
 | T20 | Itzel (pruebas e instalación) y Gonzalo (memoria y guion) | Pruebas finales, instalación portable, memoria y guion de la defensa | Pull request #74 fusionada el 09/12. Itzel: 3 resoluciones, rendimiento, ejecutable, 9 fallos arreglados y manual completo, 24 pruebas (`docs/Resultados T20.md`). Gonzalo: memoria final y guion de la defensa, como documento aparte para Canvas (no van en el repositorio). Falta probar el `.exe` de `production` en un equipo donde nunca se haya instalado Python |
 
-**Pruebas:** 676 en verde (144 del Sprint 1, 342 del Sprint 2, 108 del Sprint 3 y 82 del Sprint 4).
+**Pruebas:** 696 en verde (144 del Sprint 1, 342 del Sprint 2, 108 del Sprint 3, 82 del Sprint 4, 5 de los sensores de entorno y seguridad y 15 del control de acceso).
 
-**Lo que ya se ve en la aplicación:** acceso con segundo paso; para el **Supervisor**, el panel en directo, el histórico, «Equipo y tareas» y las alarmas; para el **Técnico**, «Mi turno», el registro de incidencias y su histórico de 7 días; para el **Auditor**, el panel de cumplimiento, el registro de auditoría (consultar, verificar y exportar) y el histórico de las 9 áreas; para el **Administrador**, la gestión de usuarios y vínculos, los sensores con sus umbrales y su propia actividad.
+**Lo que ya se ve en la aplicación:** acceso con segundo paso; para el **Supervisor**, el panel en directo, el histórico, «Equipo y tareas» y las alarmas; para el **Técnico**, «Mi turno», el registro de incidencias y su histórico de 7 días; para el **Auditor**, el panel de cumplimiento, el registro de auditoría (consultar, verificar y exportar) y el histórico de las 9 áreas; para el **Administrador**, la gestión de usuarios y vínculos, los sensores con sus umbrales y su propia actividad; y el **control de acceso** (cámara CAM-01 de la entrada y barrera) para la Supervisora de A9, el Administrador y, en solo lectura, el Auditor.
 
 **Cierre del Sprint 4:** hecho por el Scrum Master, Sergio, con T19 y T20 fusionadas: actas nº 13 a 17, Product Backlog y lista de requisitos, capturas del tablero al inicio y al final, paso de `develop` a `main` y de `main` a `production` con el `.exe` nuevo.
 
@@ -47,7 +47,7 @@ Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrit
 
 AUREA Sentinel es una **aplicación totalmente local**: un único programa que funciona en el propio equipo, con su base de datos SQLite en un archivo. No usa servicios externos, ni la nube, ni conexión a internet, y no hay que instalar, contratar ni configurar ningún servidor. La parte que atiende las peticiones (`servidor/`) es un módulo interno del programa: solo responde al propio equipo (`127.0.0.1`) y se para al cerrar la aplicación.
 
-**Para usarla (Windows):** descargar `AUREA Sentinel.exe` de la rama `production` del repositorio y abrirlo con doble clic. La primera vez crea su base de datos en `%APPDATA%\AUREA Sentinel\`, las 18 cuentas de demostración y **30 días de lecturas** de los 36 sensores (con el `.exe`, el primer arranque tarda unos 11 segundos y los siguientes unos 6; la base ocupa unos 33 MB). El `.exe` no está firmado digitalmente: Windows (SmartScreen o Defender) puede avisar la primera vez; hay que elegir «Más información → Ejecutar de todas formas». Lo construye GitHub Actions (`.github/workflows/exe.yml`) con Python 3.14. El `.exe` de `production` es el del Sprint 4, construido por GitHub Actions el 09/12/2026 a partir de `main`.
+**Para usarla (Windows):** descargar `AUREA Sentinel.exe` de la rama `production` del repositorio y abrirlo con doble clic. La primera vez crea su base de datos en `%APPDATA%\AUREA Sentinel\`, las 18 cuentas de demostración y **30 días de lecturas** de los 40 sensores (con el `.exe`, el primer arranque tarda unos 11 segundos y los siguientes unos 6; la base ocupa unos 33 MB). El `.exe` no está firmado digitalmente: Windows (SmartScreen o Defender) puede avisar la primera vez; hay que elegir «Más información → Ejecutar de todas formas». Lo construye GitHub Actions (`.github/workflows/exe.yml`) con Python 3.14. El `.exe` de `production` es el del Sprint 4, construido por GitHub Actions el 09/12/2026 a partir de `main`.
 
 **Para desarrollar (Debian 13):** todo viene de `apt`, sin pip (Debian trae Python 3.13; el `.exe` se construye con 3.14, y el código funciona con ambas).
 
@@ -103,6 +103,8 @@ PyInstaller no genera ejecutables de Windows desde Linux, por eso lo hace GitHub
 **Cumplimiento y registro (Auditor).** El panel de cumplimiento enseña cinco indicadores de los últimos 30 días (cuentas con segundo factor, inicios de sesión fallidos, lecturas rechazadas, cambios de configuración e integridad del registro) y el porcentaje de lecturas válidas de cada área en las últimas 24 horas. «Registro de auditoría» lista los eventos con los nombres ocultos, con búsqueda y filtro por resultado; «Verificar de nuevo» comprueba la cadena y «Exportar CSV firmado» guarda el registro con su firma. Cada exportación queda anotada.
 
 **Usuarios y sensores (Administrador).** «Usuarios» lista las solicitudes pendientes (Aprobar, o Rechazar con un motivo), los vínculos Supervisor–Técnico y las cuentas, que se pueden crear y editar (rol, área, supervisor, activa o bloqueada). Crear y editar una cuenta piden otra vez el código de 6 dígitos del Administrador. «Sensores» permite cambiar los umbrales de un sensor con un motivo de al menos 10 caracteres y el código de 6 dígitos, y dar de alta un sensor nuevo; cada cambio queda en el historial del sensor y en el registro de auditoría. «Mi actividad» enseña sus propios eventos.
+
+**Control de acceso (Supervisora de A9, Administrador; Auditor en solo lectura).** Imagen de la cámara CAM-01 que apunta a la entrada de la central, con la garita, la barrera y los vehículos que llegan. Las flechas giran e inclinan la cámara y **+** / **−** hacen zoom; **Subir barrera** la levanta y baja sola a los 20 segundos (o con **Bajar barrera**). Si el sensor XT-905 detecta a alguien sin identificar, la imagen lo marca en rojo. Cada movimiento de la cámara y de la barrera queda en el registro de auditoría. La imagen es simulada: el proyecto no tiene una cámara física.
 
 **Manual de usuario.** El manual por rol, con capturas, está en `docs/Manual de usuario.md`.
 
@@ -160,8 +162,9 @@ aurea-sentinel/
 │   ├── db.py · migrate.py · config.py   conexión SQLite, migraciones y rutas
 │   ├── api/                operaciones: login, segundo factor, registro, datos públicos, lecturas e histórico, alarmas,
 │   │                       equipo, ingesta, permisos, tareas e incidencias (trabajo.py), registro de auditoría (registro.py),
-│   │                       administración (administracion.py) y panel de cumplimiento (cumplimiento.py)
-│   ├── migrations/         001_esquema · 002_catalogo (áreas, roles, 36 sensores) · 003_segundo_factor · 004_administrador (historial de umbrales)
+│   │                       administración (administracion.py), panel de cumplimiento (cumplimiento.py) y
+│   │                       control de acceso, cámara y barrera (control_acceso.py)
+│   ├── migrations/         001_esquema · 002_catalogo (áreas, roles, 40 sensores) · 003_segundo_factor · 004_administrador (historial de umbrales) · 005_sensores_entorno (los 4 sensores nuevos en bases ya creadas) · 006_control_acceso (cámara y barrera)
 │   ├── seguridad.py        Argon2id, tokens, política de contraseñas
 │   ├── totp.py · qr.py · doble_factor.py   códigos de 6 dígitos, código QR y desafío
 │   ├── ingesta.py · claves.py   firma, validación de lecturas, alarmas y claves de firma
@@ -174,11 +177,13 @@ aurea-sentinel/
 │   ├── modelo/             sesión, comunicación con el módulo de datos, formato de cifras y fechas, menús por rol
 │   ├── vista/              acceso, login, registro, verificación, panel, histórico, equipo y tareas, Mi turno,
 │   │                       incidencia, alarmas, usuarios, sensores del Administrador, reautenticación,
-│   │                       registro de auditoría, cumplimiento, gráficas, tarjetas y estilos
-│   └── controlador/        acceso (con segundo paso), sesión abierta, Supervisor, Técnico, Auditor, Administrador y arranque
+│   │                       registro de auditoría, cumplimiento, control de acceso (cámara simulada),
+│   │                       gráficas, tarjetas y estilos
+│   └── controlador/        acceso (con segundo paso), sesión abierta, Supervisor, Técnico, Auditor, Administrador,
+│                           control de acceso y arranque
 ├── scripts/                PDF de las actas, diagramas UML, capturas del Kanban, resultados de T14 y copia de este documento
 ├── equipo/                 ficha de cada miembro (tarea asignada y usuario de GitHub)
-├── tests/                  676 pruebas
+├── tests/                  696 pruebas
 ├── docs/                   resultados de T14 y de T20 (con capturas en 3 resoluciones)
 │                           y manual de usuario (con sus capturas)
 ├── DOCUMENTACION.md        este documento
@@ -265,6 +270,8 @@ aurea-sentinel/
 | Panel de cumplimiento | Ver | — | — | Sí, solo agregados | — | Hecho (T19) |
 | Equipo | Ver técnicos del supervisor | Su equipo | — | — | — | Hecho (T11) |
 | Registro de auditoría | Ver | — | — | Todo, con nombres ocultos | Solo sus propios eventos | Hecho (servidor T16, ventanas T19) |
+| Control de acceso (cámara CAM-01 y barrera) | Ver | Solo el de A9 | — | Sí, con nombres ocultos | Sí | Hecho |
+| | Mover la cámara, subir y bajar la barrera | Solo el de A9 | — | — | Sí | Hecho |
 | | Verificar y exportar | — | — | Sí (CSV firmado) | — | Hecho (servidor T16, ventanas T19) |
 
 Regla general: en cada petición el módulo de datos comprueba **rol**, luego **área o vínculo**, y solo entonces consulta datos. Si algo no coincide responde «prohibido» y lo anota en el registro.
@@ -273,15 +280,15 @@ Regla general: en cada petición el módulo de datos comprueba **rol**, luego **
 
 ## 7. Pruebas
 
-**676 pruebas en verde** (así lo anotó T20 el 04/12/2026). **Cobertura del 94 %** en `servidor`, `simulador`, `cliente/modelo` y `cliente/controlador`, medida el 25/11/2026 sobre `develop` con el Sprint 3 y con las pruebas repartidas en procesos como en GitHub Actions; no se ha vuelto a medir con el código del Sprint 4. El requisito RNF-08 pide al menos el 70 %.
+**696 pruebas en verde** (676 al cerrar T20 el 04/12/2026; 5 con los sensores de entorno y 15 con el control de acceso el 14/12/2026). **Cobertura del 94 %** en `servidor`, `simulador`, `cliente/modelo` y `cliente/controlador`, medida el 25/11/2026 sobre `develop` con el Sprint 3 y con las pruebas repartidas en procesos como en GitHub Actions; no se ha vuelto a medir con el código del Sprint 4. El requisito RNF-08 pide al menos el 70 %.
 
 | Archivo | Pruebas | Qué comprueba |
 |---|---|---|
-| `test_bd.py` | 18 | 9 áreas, 4 roles, 36 sensores; claves y restricciones; el registro de auditoría no se edita |
+| `test_bd.py` | 18 | 9 áreas, 4 roles, 40 sensores; claves y restricciones; el registro de auditoría no se edita |
 | `test_auth.py` | 22 | Login correcto e incorrecto, mensaje idéntico con correo inexistente, bloqueo a los 5 intentos y fin del bloqueo, cuentas pendientes, caducidad por rol, cierre de sesión, token no guardado en claro |
 | `test_registro.py` | 12 | Cuenta pendiente, reglas por rol, contraseñas débiles, correo repetido, datos públicos del formulario |
 | `test_seguridad.py` | 6 | Argon2id, tokens, política de contraseñas |
-| `test_simulador.py` | 15 | Rangos físicos, valores en torno al nominal, excursiones, repetibilidad con semilla, 36 sensores en la base |
+| `test_simulador.py` | 15 | Rangos físicos, valores en torno al nominal, excursiones, repetibilidad con semilla, 40 sensores en la base |
 | `test_datos_demo.py` | 6 | Las cuentas de demo cumplen lo que pide el enunciado (9 principales, 6 relacionados, alguno con varios) |
 | `test_local.py` | 5 | El módulo interno, el puerto libre y la siembra de cuentas de la primera vez |
 | `test_cliente_modelo.py` | 10 | Datos de sesión y comunicación con el módulo de datos real y con uno caído |
@@ -300,6 +307,8 @@ Regla general: en cada petición el módulo de datos comprueba **rol**, luego **
 | `test_controlador_supervisor.py` | 21 | Refresco del panel, errores, exportación a CSV |
 | **T14** `test_permisos_por_area.py` | 43 | 40 intentos de ver datos de otra área o de otro rol y 3 comprobaciones generales |
 | `test_lecturas_falsas.py` | 31 | 30 intentos de colar lecturas falsas y el recuento |
+| `test_sensores_entorno.py` | 5 | Humedad exterior, calidad del aire, detección de llama y cámara de acceso: catálogo y umbrales, alarma por llama o intrusión, histórico en rango, bases antiguas que los reciben al abrir, asignación al técnico del área |
+| `test_control_acceso.py` | 15 | La Supervisora de A9 sube y baja la barrera y mueve la cámara, todo en el registro; la barrera baja sola; topes de la cámara; el Auditor ve con nombres ocultos y no opera; el Administrador opera; otros supervisores y técnicos reciben 403; la intrusión de XT-905 llega a la imagen; menú por persona; la imagen para el coche ante la barrera bajada; ventana con mandos y en solo lectura |
 | **T15** `test_trabajo.py` | 38 | Crear, ver y mover tareas; incidencias y lecturas manuales; reconocer alarmas; permisos de cada rol; tareas de ejemplo |
 | **T16** `test_auditoria_cadena.py` | 22 | Enlace entre eventos, detección de cambios y borrados, escrituras a la vez, consulta sin nombres, CSV firmado y su comprobación |
 | **T17** `test_vistas_sprint3.py` | 26 | Ventanas 06, 07 y 08, alarmas e incidencias con datos de ejemplo |
@@ -351,6 +360,10 @@ Con el módulo de datos real, una base de datos nueva y el simulador firmado com
 5. Tarjetas de T19 y T20 movidas a Done en el tablero (20/20). Capturas del Kanban: la de inicio (la del 30/11 no se hizo a tiempo, así que se reconstruyó el 11/12 con el historial de estados y queda indicado que se generó después) y la final, también en vista de tabla para ver las 20 tareas a la vez.
 6. Actas nº 13 a 17 del Sprint 4, firmadas por los cuatro.
 7. Product Backlog con el Sprint Backlog del Sprint 4, las horas reales de cada persona y lista de requisitos actualizados: los 20 requisitos (12 RF y 8 RNF) quedan cumplidos.
+
+**Corrección posterior a la entrega (14/12/2026):**
+8. Faltaban 4 de los sensores acordados por el equipo: humedad exterior, calidad del aire, detección de llama y cámara de acceso. Se añaden al catálogo (40 sensores) con sus umbrales: `MT-805` Humedad exterior y `AT-806` Calidad del aire en la sala de control (CO₂) en A8, `BT-705` Detección de llama en la sala del diésel en A7 y `XT-905` Cámara de acceso principal (personas no identificadas por minuto) en A9. Una base de datos ya creada los recibe al abrir la aplicación (migración 005), con sus 30 días de histórico y asignados a los técnicos del área.
+9. Control de acceso: la cámara de acceso no era solo un número. Ventana nueva con la imagen de la cámara CAM-01 de la entrada, mando de la cámara (giro, inclinación y zoom) y barrera, con permisos por rol y todo en el registro de auditoría (migración 006).
 
 **Pendiente fuera del backlog:**
 - Probar el `.exe` de `production` en un equipo o máquina virtual donde nunca se haya instalado Python.
