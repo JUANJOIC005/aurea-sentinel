@@ -1,6 +1,6 @@
 """Indicadores (KPI) y tarjetas de sensor del panel del Supervisor (mockup SV-2 y ventana 04)."""
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout
 
 from ..modelo import datos
 from . import estilos
@@ -56,6 +56,7 @@ class TarjetaSensor(QFrame):
         self.etiqueta_tag.setStyleSheet(f"font-family: {estilos.FUENTE_MONO}; font-size: 11px; font-weight: 700;"
                                         f" color: {estilos.ACERO};")
         self.pildora = QLabel()
+        self.pildora.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
         arriba.addWidget(self.etiqueta_tag)
         arriba.addStretch(1)
         arriba.addWidget(self.pildora)
@@ -90,6 +91,7 @@ class TarjetaSensor(QFrame):
         self.pie.setWordWrap(True)
         self.pie.setStyleSheet("font-size: 10px; color: #7A889C;")
         caja.addWidget(self.pie)
+        caja.addStretch(1)              # si la fila es más alta que la tarjeta, el hueco queda abajo
         self._borde(estilos.PLATA)
 
     def _borde(self, color: str) -> None:

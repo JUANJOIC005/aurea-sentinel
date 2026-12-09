@@ -1,5 +1,5 @@
 """Consultas del segundo factor: secreto de cada persona y «desafíos» entre la contraseña y el código."""
-from . import config, seguridad
+from . import config, seguridad, totp
 
 
 def crear_desafio(conn, usuario_id: int) -> str:
@@ -58,3 +58,16 @@ def anotar_paso(conn, usuario_id: int, paso: int, activar: bool = False) -> None
         "  activo = CASE WHEN ? THEN 1 ELSE activo END,"
         "  activado_en = CASE WHEN ? THEN datetime('now') ELSE activado_en END"
         " WHERE usuario_id = ?", (paso, int(activar), int(activar), usuario_id))
+
+
+def verificar_directo(conn, usuario_id: int, codigo: str) -> bool:
+    """Reautenticación para una operación sensible: la persona ya tiene sesión, solo repite su código TOTP
+    de hoy (sin desafío ni límite de intentos propio; los fallos ya cuentan como fallo de cuenta normal)."""
+    segundo = estado(conn, usuario_id)
+    if segundo is None or not segundo["activo"]:
+        return False
+    paso = totp.verificar(segundo["secreto"], codigo, segundo["ultimo_paso"])
+    if paso is None:
+        return False
+    anotar_paso(conn, usuario_id, paso)
+    return True
