@@ -127,7 +127,10 @@ class VistaEquipo(QWidget):
         caja.addLayout(cab)
         self.tabla_equipo = tabla(COLUMNAS_EQUIPO)
         self.tabla_equipo.setMinimumHeight(120)
-        self.tabla_equipo.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeMode.Fixed)
+        cabecera = self.tabla_equipo.horizontalHeader()
+        cabecera.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)     # el nombre se ve siempre entero
+        cabecera.setSectionResizeMode(3, QHeaderView.ResizeMode.Stretch)
+        cabecera.setSectionResizeMode(4, QHeaderView.ResizeMode.Fixed)
         self.tabla_equipo.setColumnWidth(4, 130)          # la pastilla de estado es un widget: no cuenta para el ajuste
         caja.addWidget(self.tabla_equipo)
         self.sin_equipo = etiqueta("Todavía no tienes técnicos vinculados.", "Suave")
@@ -246,7 +249,9 @@ class VistaEquipo(QWidget):
                       if act else "sin actividad registrada")
             celdas = [t["nombre"], " · ".join(t["sensores"]) or "—", str(t.get("tareas_abiertas", 0)), ultima]
             for col, texto in enumerate(celdas):
-                self.tabla_equipo.setItem(fila, col, QTableWidgetItem(texto))
+                celda = QTableWidgetItem(texto)
+                celda.setToolTip(texto)
+                self.tabla_equipo.setItem(fila, col, celda)
             ocupado = t.get("estado") == "ocupado"
             self.tabla_equipo.setCellWidget(fila, 4, pildora("● Ocupado" if ocupado else "● Disponible",
                                                              estilos.AVISO if ocupado else estilos.EN_RANGO,

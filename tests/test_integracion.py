@@ -210,4 +210,4 @@ def test_el_manual_de_usuario_cubre_cada_rol_y_sus_capturas_existen():
                      "## 6. Administrador", "## 7. Problemas frecuentes"):
         assert apartado in texto
     imagenes = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", texto)
-    assert len(imagenes) == 4 and all((manual.parent / Path(i)).is_file() for i in imagenes)
+    assert len(imagenes) == 8 and all((manual.parent / Path(i)).is_file() for i in imagenes)

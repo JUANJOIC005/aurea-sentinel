@@ -27,6 +27,7 @@ class VistaHistorico(QWidget):
         self._puntos: list[dict] = []
         self._pagina = 0
         self._periodo = "7d"
+        self.consultado = False           # si ya se ha pedido algún histórico
         raiz = QVBoxLayout(self)
         raiz.setContentsMargins(0, 0, 0, 0)
         desplazable = QScrollArea()
@@ -80,9 +81,11 @@ class VistaHistorico(QWidget):
     def _controles(self) -> QFrame:
         tarjeta = QFrame()
         tarjeta.setObjectName("Tarjeta")
-        caja = QHBoxLayout(tarjeta)
-        caja.setContentsMargins(16, 12, 16, 12)
+        filas = QVBoxLayout(tarjeta)
+        filas.setContentsMargins(16, 12, 16, 12)
+        caja = QHBoxLayout()
         caja.setSpacing(16)
+        filas.addLayout(caja)
 
         def columna(titulo: str, *widgets) -> QVBoxLayout:
             v = QVBoxLayout()
@@ -130,7 +133,10 @@ class VistaHistorico(QWidget):
         rango.setContentsMargins(0, 0, 0, 0)
         self.bloque_rango = columna("Desde – hasta", self.rango)
         self.titulo_rango = self.bloque_rango.itemAt(0).widget()
-        caja.addLayout(self.bloque_rango)
+        fila_rango = QHBoxLayout()               # en su propia fila: al lado no cabe en un portátil de 1280 px
+        fila_rango.addLayout(self.bloque_rango)
+        fila_rango.addStretch(1)
+        filas.addLayout(fila_rango)
         self._mostrar_rango(False)
 
         self.comparar = QComboBox()
@@ -214,6 +220,7 @@ class VistaHistorico(QWidget):
 
     def aplicar(self) -> None:
         if self.sensor.currentData():
+            self.consultado = True
             self.ocultar_error()
             self.consultar.emit(self.parametros())
 
