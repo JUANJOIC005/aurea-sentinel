@@ -12,8 +12,11 @@ from ..vista import estilos
 from ..vista.ventana_acceso import VentanaAcceso
 from ..vista.ventana_base import VentanaBase
 from .acceso import ControladorAcceso
+from .administrador import ControladorAdministrador
+from .auditor import ControladorAuditor
 from .sesion import ControladorSesion
 from .supervisor import ControladorSupervisor
+from .tecnico import ControladorTecnico
 
 
 class Aplicacion:
@@ -25,6 +28,9 @@ class Aplicacion:
         self.base: VentanaBase | None = None
         self.control_sesion: ControladorSesion | None = None
         self.control_supervisor: ControladorSupervisor | None = None
+        self.control_tecnico: ControladorTecnico | None = None
+        self.control_auditor: ControladorAuditor | None = None
+        self.control_administrador: ControladorAdministrador | None = None
         self._tic = QTimer()
         self._tic.timeout.connect(self._comprobar_servidor_en_acceso)
 
@@ -42,8 +48,14 @@ class Aplicacion:
         self.base = VentanaBase(sesion, self.api.servidor)
         self.control_sesion = ControladorSesion(self.api, sesion, self.base)
         self.control_sesion.sesion_cerrada.connect(self.cerrar_sesion)
-        if sesion.usuario.rol == "supervisor":      # las demás ventanas por rol llegan en los Sprints 3 y 4
+        if sesion.usuario.rol == "supervisor":
             self.control_supervisor = ControladorSupervisor(self.api, sesion, self.base)
+        elif sesion.usuario.rol == "tecnico":
+            self.control_tecnico = ControladorTecnico(self.api, sesion, self.base)
+        elif sesion.usuario.rol == "auditor":
+            self.control_auditor = ControladorAuditor(self.api, sesion, self.base)
+        elif sesion.usuario.rol == "administrador":
+            self.control_administrador = ControladorAdministrador(self.api, sesion, self.base)
         self.acceso.hide()
         self.base.show()
 
@@ -57,6 +69,15 @@ class Aplicacion:
         if self.control_supervisor is not None:
             self.control_supervisor.detener()
             self.control_supervisor = None
+        if self.control_tecnico is not None:
+            self.control_tecnico.detener()
+            self.control_tecnico = None
+        if self.control_auditor is not None:
+            self.control_auditor.detener()
+            self.control_auditor = None
+        if self.control_administrador is not None:
+            self.control_administrador.detener()
+            self.control_administrador = None
         if self.base is not None:
             self.base.close()
             self.base.deleteLater()

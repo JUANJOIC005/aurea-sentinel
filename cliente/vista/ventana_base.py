@@ -121,7 +121,9 @@ class MenuLateral(QFrame):
         salir.setCursor(Qt.CursorShape.PointingHandCursor)
         salir.clicked.connect(self.cerrar_sesion)
         pie.addWidget(salir)
+        salir.setToolTip("Cerrar sesión")
         self.boton_salir = salir
+        self._datos_pie = [pie.itemAt(i).widget() for i in range(pie.count() - 1)]      # todo menos el botón
         caja.addWidget(self.pie)
         self.fijar_ancho(False)
 
@@ -139,7 +141,9 @@ class MenuLateral(QFrame):
         self._reducido = reducido
         self.setFixedWidth(estilos.ANCHO_MENU_REDUCIDO if reducido else estilos.ANCHO_MENU)
         self.nombre_app.setVisible(not reducido)
-        self.pie.setVisible(not reducido)
+        for dato in self._datos_pie:
+            dato.setVisible(not reducido)
+        self.boton_salir.setText("" if reducido else "  Cerrar sesión")     # se puede salir también con el menú de iconos
         for rotulo in self._rotulos:
             rotulo.setVisible(not reducido)
         for boton, texto in self._textos.items():
