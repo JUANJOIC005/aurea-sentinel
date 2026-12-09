@@ -1,6 +1,6 @@
 # AUREA Sentinel · Documentación del Sprint 4
 
-Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrito para poder repetirlo en otro equipo. Recoge el Sprint 1 (la base), el Sprint 2 (seguridad de acceso, lecturas firmadas, 30 días de datos y panel del Supervisor), el Sprint 3 (trabajo entre roles y registro de actividad verificable) y el Sprint 4 (Auditor y Administrador, pruebas finales y memoria). La memoria final del proyecto está en `docs/Memoria final.md`.
+Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrito para poder repetirlo en otro equipo. Recoge el Sprint 1 (la base), el Sprint 2 (seguridad de acceso, lecturas firmadas, 30 días de datos y panel del Supervisor), el Sprint 3 (trabajo entre roles y registro de actividad verificable) y el Sprint 4 (Auditor y Administrador, pruebas finales y memoria). La memoria final y el guion de la defensa son un documento aparte, para Canvas, y no van en el repositorio.
 
 ---
 
@@ -33,7 +33,7 @@ Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrit
 | Tarea | Responsable | Qué es | Estado |
 |---|---|---|---|
 | T19 | Sergio (servidor) y Juan José (ventanas) | Auditor y Administrador | Hecha y fusionada en `develop` el 04/12/2026 (pull request #73). Servidor: aprobar y rechazar cuentas, crear y editar cuentas, vínculos Supervisor–Técnico, alta de sensores, edición de umbrales con justificación e historial, y el panel de cumplimiento del Auditor. Ventanas: usuarios, sensores, reautenticación, registro de auditoría y cumplimiento. 58 pruebas |
-| T20 | Itzel (pruebas e instalación) y Gonzalo (memoria y guion) | Pruebas finales, instalación portable, memoria y guion de la defensa | Pull request #74 abierta, pendiente de revisión. Itzel: 3 resoluciones, rendimiento, ejecutable, 9 fallos arreglados y manual completo, 24 pruebas (`docs/Resultados T20.md`). Gonzalo: `docs/Memoria final.md` y `docs/Guion de la defensa.md`. Falta probar el `.exe` en un equipo donde nunca se haya instalado Python |
+| T20 | Itzel (pruebas e instalación) y Gonzalo (memoria y guion) | Pruebas finales, instalación portable, memoria y guion de la defensa | Pull request #74 abierta, pendiente de revisión. Itzel: 3 resoluciones, rendimiento, ejecutable, 9 fallos arreglados y manual completo, 24 pruebas (`docs/Resultados T20.md`). Gonzalo: memoria final y guion de la defensa, como documento aparte para Canvas (no van en el repositorio). Falta probar el `.exe` en un equipo donde nunca se haya instalado Python |
 
 **Pruebas:** 676 en verde (144 del Sprint 1, 342 del Sprint 2, 108 del Sprint 3 y 82 del Sprint 4).
 
@@ -179,7 +179,7 @@ aurea-sentinel/
 ├── scripts/                PDF de las actas, diagramas UML, capturas del Kanban, resultados de T14 y copia de este documento
 ├── equipo/                 ficha de cada miembro (tarea asignada y usuario de GitHub)
 ├── tests/                  676 pruebas
-├── docs/                   memoria final, guion de la defensa, resultados de T14 y de T20 (con capturas en 3 resoluciones)
+├── docs/                   resultados de T14 y de T20 (con capturas en 3 resoluciones)
 │                           y manual de usuario (con sus capturas)
 ├── DOCUMENTACION.md        este documento
 └── .github/                plantillas de issue y de pull request, y el flujo que construye el .exe
@@ -344,7 +344,7 @@ Con el módulo de datos real, una base de datos nueva y el simulador firmado com
 1. T19 (Auditor y Administrador) fusionada en `develop` el 04/12 (pull request #73).
 2. Pruebas finales de T20: 3 resoluciones con los 4 roles, rendimiento del histórico y ejecutable en una carpeta vacía, con 9 fallos arreglados (pull request #74, abierta y pendiente de revisión). 676 pruebas en verde.
 3. Manual de usuario completo, con el Auditor y el Administrador (`docs/Manual de usuario.md`).
-4. Memoria final y guion de la defensa (`docs/Memoria final.md`, `docs/Guion de la defensa.md`) y esta documentación al día.
+4. Memoria final y guion de la defensa, como documento aparte para Canvas (no van en el repositorio), y esta documentación al día.
 
 **Pendiente para cerrar el Sprint 4:**
 - Probar el `.exe` en un equipo o máquina virtual donde nunca se haya instalado Python.
