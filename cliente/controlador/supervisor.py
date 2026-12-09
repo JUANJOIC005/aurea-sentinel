@@ -102,6 +102,8 @@ class ControladorSupervisor(QObject):
             self.refrescar_equipo()
         elif clave == "alarmas":
             self.refrescar_alarmas()
+        elif clave == "historico" and not self.historico.consultado:
+            self.historico.aplicar()                 # la primera vez se abre ya con datos
 
     def _fallo(self, vista, error: Exception) -> None:
         vista.mostrar_error(error.mensaje if isinstance(error, ErrorApi) else SIN_CONEXION.format(servidor=self.api.servidor))
@@ -156,9 +158,9 @@ class ControladorSupervisor(QObject):
     # ── Histórico ──
     def abrir_historico(self, tag: str) -> None:
         """Se pulsa un sensor del panel: se abre su histórico (últimos 7 días, o el periodo que esté elegido)."""
-        self.ventana.mostrar("historico")
         self.historico.elegir_sensor(tag)
         self.historico.aplicar()
+        self.ventana.mostrar("historico")
 
     def consultar(self, parametros: dict) -> None:
         vista = self.historico

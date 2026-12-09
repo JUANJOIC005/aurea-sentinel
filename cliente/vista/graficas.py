@@ -74,6 +74,25 @@ class BarraUmbrales(QWidget):
         margen = ((alto - bajo) or abs(alto) or 1.0) * 0.15
         return bajo - margen, alto + margen
 
+    def zonas(self) -> list[tuple[float, float, str]]:
+        """Tramos de aviso y de alarma que se pintan. Un umbral que no existe no tiene tramo."""
+        extremos = self.extremos()
+        if extremos is None:
+            return []
+        bajo, alto = extremos
+        alarma_bajo, aviso_bajo, aviso_alto, alarma_alto = (
+            self._umbrales.get(k) for k in ("alarma_bajo", "aviso_bajo", "aviso_alto", "alarma_alto"))
+        tramos = []
+        if alarma_bajo is not None:
+            tramos.append((bajo, alarma_bajo, COLOR_BARRA_ALARMA))
+        if aviso_bajo is not None:
+            tramos.append((bajo if alarma_bajo is None else alarma_bajo, aviso_bajo, COLOR_BARRA_AVISO))
+        if aviso_alto is not None:
+            tramos.append((aviso_alto, alto if alarma_alto is None else alarma_alto, COLOR_BARRA_AVISO))
+        if alarma_alto is not None:
+            tramos.append((alarma_alto, alto, COLOR_BARRA_ALARMA))
+        return tramos
+
     def paintEvent(self, _):
         extremos = self.extremos()
         if extremos is None:
@@ -86,24 +105,11 @@ class BarraUmbrales(QWidget):
         def x(v: float) -> float:
             return barra.left() + barra.width() * (min(max(v, bajo), alto) - bajo) / (alto - bajo)
 
-        u = self._umbrales
-        zonas = [(bajo, u.get("alarma_bajo"), COLOR_BARRA_ALARMA), (u.get("alarma_bajo"), u.get("aviso_bajo"),
-                                                                    COLOR_BARRA_AVISO),
-                 (u.get("aviso_bajo"), u.get("aviso_alto"), COLOR_BARRA),
-                 (u.get("aviso_alto"), u.get("alarma_alto"), COLOR_BARRA_AVISO),
-                 (u.get("alarma_alto"), alto, COLOR_BARRA_ALARMA)]
-        # Un umbral que no existe se salta: la zona se une con la contigua.
         p.setPen(Qt.PenStyle.NoPen)
         p.setClipPath(self._redondeada(barra))
         p.fillRect(barra, QColor(COLOR_BARRA))
-        izquierda = bajo
-        for inicio, fin, color in zonas:
-            if inicio is None and fin is None:
-                continue
-            a = x(izquierda if inicio is None else inicio)
-            b = x(alto if fin is None else fin)
-            if color != COLOR_BARRA and b > a:
-                p.fillRect(QRectF(a, barra.top(), b - a, barra.height()), QColor(color))
+        for inicio, fin, color in self.zonas():
+            p.fillRect(QRectF(x(inicio), barra.top(), x(fin) - x(inicio), barra.height()), QColor(color))
         p.setClipping(False)
         if self._valor is not None:
             p.setPen(QPen(QColor(estilos.AZUL), 2.2))

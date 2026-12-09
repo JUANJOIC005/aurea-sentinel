@@ -94,9 +94,9 @@ class ControladorTecnico(QObject):
         self.refrescar()
 
     def ver_sensor(self, tag: str) -> None:
-        self.ventana.mostrar("historico")
         self.historico.elegir_sensor(tag)
         self.historico.aplicar()
+        self.ventana.mostrar("historico")
 
     # ── Registrar incidencia (ventana 08) ──
     def registrar(self, preset: dict) -> None:
@@ -144,3 +144,5 @@ class ControladorTecnico(QObject):
     def _al_cambiar_de_seccion(self, clave: str) -> None:
         if clave in ("turno", "incidencias"):
             self.refrescar()
+        elif clave == "historico" and not self.historico.consultado:
+            self.historico.aplicar()                 # la primera vez se abre ya con datos

@@ -4,6 +4,8 @@ import tempfile
 
 os.environ["AUREA_BD"] = os.path.join(tempfile.mkdtemp(prefix="aurea-bd-"), "pruebas.db")
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
+if os.name == "nt":            # sin esto Qt no encuentra fuentes en modo «offscreen» y los textos miden de más
+    os.environ.setdefault("QT_QPA_FONTDIR", os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts"))
 os.environ["XDG_CONFIG_HOME"] = tempfile.mkdtemp(prefix="aurea-config-")
 os.environ["AUREA_SIN_HISTORICO"] = "1"   # las pruebas parten de una base sin lecturas; las de T12 cargan las suyas
 
