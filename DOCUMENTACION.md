@@ -1,6 +1,6 @@
-# AUREA Sentinel · Documentación del Sprint 3
+# AUREA Sentinel · Documentación del Sprint 4
 
-Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrito para poder repetirlo en otro equipo. Recoge el Sprint 1 (la base), el Sprint 2 (seguridad de acceso, lecturas firmadas, 30 días de datos y panel del Supervisor) y el Sprint 3 (trabajo entre roles y registro de actividad verificable).
+Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrito para poder repetirlo en otro equipo. Recoge el Sprint 1 (la base), el Sprint 2 (seguridad de acceso, lecturas firmadas, 30 días de datos y panel del Supervisor), el Sprint 3 (trabajo entre roles y registro de actividad verificable) y el Sprint 4 (Auditor y Administrador, pruebas finales y memoria). La memoria final del proyecto está en `docs/Memoria final.md`.
 
 ---
 
@@ -26,11 +26,20 @@ Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrit
 | T17 | Juan José | Ventanas Equipo y tareas, Mi turno e incidencia | Hecho. Ventanas 06, 07 y 08 según los mockups y la de alarmas con «Reconocer»; 39 pruebas |
 | T18 | Itzel | Pruebas de integración y manual de usuario | Hecho. 8 flujos completos entre roles y el borrador del manual de usuario (`docs/Manual de usuario.md`); 9 pruebas |
 
-**Pruebas:** 594 en verde (144 del Sprint 1, 342 del Sprint 2 y 108 del Sprint 3).
+**Cierre del Sprint 3 (26/11/2026):** las cuatro tareas en Done en el tablero, `develop` pasa a `main` y en `main` pasan las pruebas y se construye el `.exe`. Actas nº 08 a 12 firmadas, horas reales en el Product Backlog y capturas del tablero al inicio y al final.
 
-**Lo que ya se ve en la aplicación:** acceso con segundo paso; para el **Supervisor**, el panel en directo, el histórico, «Equipo y tareas» y las alarmas; para el **Técnico**, «Mi turno», el registro de incidencias y su histórico de 7 días. El Auditor y el Administrador entran, pero sus ventanas propias llegan en el Sprint 4; el servidor ya les limita lo que pueden pedir y ofrece al Auditor el registro verificable.
+**Sprint 4 · T19 y T20** (30/11 al 13/12). Cada tarea la suben dos personas sobre la misma rama.
 
-**Cierre del Sprint 3 (26/11/2026):** las cuatro tareas en Done en el tablero, `develop` pasa a `main` y en `main` pasan las pruebas y se construye el `.exe`. Actas nº 08 a 12 firmadas, horas reales en el Product Backlog y capturas del tablero al inicio y al final. Queda la autoevaluación por pares, que sube cada persona.
+| Tarea | Responsable | Qué es | Estado |
+|---|---|---|---|
+| T19 | Sergio (servidor) y Juan José (ventanas) | Auditor y Administrador | Hecha y fusionada en `develop` el 04/12/2026 (pull request #73). Servidor: aprobar y rechazar cuentas, crear y editar cuentas, vínculos Supervisor–Técnico, alta de sensores, edición de umbrales con justificación e historial, y el panel de cumplimiento del Auditor. Ventanas: usuarios, sensores, reautenticación, registro de auditoría y cumplimiento. 58 pruebas |
+| T20 | Itzel (pruebas e instalación) y Gonzalo (memoria y guion) | Pruebas finales, instalación portable, memoria y guion de la defensa | Pull request #74 abierta, pendiente de revisión. Itzel: 3 resoluciones, rendimiento, ejecutable, 9 fallos arreglados y manual completo, 24 pruebas (`docs/Resultados T20.md`). Gonzalo: `docs/Memoria final.md` y `docs/Guion de la defensa.md`. Falta probar el `.exe` en un equipo donde nunca se haya instalado Python |
+
+**Pruebas:** 676 en verde (144 del Sprint 1, 342 del Sprint 2, 108 del Sprint 3 y 82 del Sprint 4).
+
+**Lo que ya se ve en la aplicación:** acceso con segundo paso; para el **Supervisor**, el panel en directo, el histórico, «Equipo y tareas» y las alarmas; para el **Técnico**, «Mi turno», el registro de incidencias y su histórico de 7 días; para el **Auditor**, el panel de cumplimiento, el registro de auditoría (consultar, verificar y exportar) y el histórico de las 9 áreas; para el **Administrador**, la gestión de usuarios y vínculos, los sensores con sus umbrales y su propia actividad.
+
+**Cierre del Sprint 4:** lo hace el Scrum Master, Sergio, con T19 y T20 fusionadas: actas del Sprint 4, Product Backlog y lista de requisitos, capturas del tablero al inicio y al final, paso de `develop` a `main` y, tras confirmar el `.exe`, a `production`.
 
 ---
 
@@ -91,11 +100,15 @@ PyInstaller no genera ejecutables de Windows desde Linux, por eso lo hace GitHub
 
 **Mi turno (Técnico, ventana 07).** Una franja de aviso si uno de sus sensores entra en umbral, las tarjetas de sus sensores, «Mis tareas» (con Empezar, Terminar y Registrar), la gráfica de 7 días y las acciones rápidas. **Registrar incidencia (ventana 08)** es un diálogo con el sensor y la tarea ya elegidos, el tipo (inspección visual, lectura manual o anomalía), el valor medido comparado con el del sistema y su tolerancia (±1 % del rango) y las observaciones. Se valida en la ventana y otra vez en el servidor. El Técnico tiene también «Mis incidencias» y su «Histórico (7 días)».
 
-**Manual de usuario.** El borrador por rol, con capturas, está en `docs/Manual de usuario.md`.
+**Cumplimiento y registro (Auditor).** El panel de cumplimiento enseña cinco indicadores de los últimos 30 días (cuentas con segundo factor, inicios de sesión fallidos, lecturas rechazadas, cambios de configuración e integridad del registro) y el porcentaje de lecturas válidas de cada área en las últimas 24 horas. «Registro de auditoría» lista los eventos con los nombres ocultos, con búsqueda y filtro por resultado; «Verificar de nuevo» comprueba la cadena y «Exportar CSV firmado» guarda el registro con su firma. Cada exportación queda anotada.
+
+**Usuarios y sensores (Administrador).** «Usuarios» lista las solicitudes pendientes (Aprobar, o Rechazar con un motivo), los vínculos Supervisor–Técnico y las cuentas, que se pueden crear y editar (rol, área, supervisor, activa o bloqueada). Crear y editar una cuenta piden otra vez el código de 6 dígitos del Administrador. «Sensores» permite cambiar los umbrales de un sensor con un motivo de al menos 10 caracteres y el código de 6 dígitos, y dar de alta un sensor nuevo; cada cambio queda en el historial del sensor y en el registro de auditoría. «Mi actividad» enseña sus propios eventos.
+
+**Manual de usuario.** El manual por rol, con capturas, está en `docs/Manual de usuario.md`.
 
 **Sesión.** Caduca sola (15 minutos Supervisor y Auditor, 30 Técnico, 10 Administrador) y vuelve a la pantalla de acceso; también se cierra con «Cerrar sesión».
 
-**Pedir una cuenta.** En la pantalla de acceso, «Registrarse»: la cuenta queda **pendiente**, sin poder entrar. La ventana del Administrador que las aprueba llega en el Sprint 4; mientras tanto se aprueba a mano con `sqlite3 "<archivo.db>" "UPDATE usuario SET estado='activo' WHERE correo='…'"`.
+**Pedir una cuenta.** En la pantalla de acceso, «Registrarse»: la cuenta queda **pendiente**, sin poder entrar, hasta que el Administrador la apruebe en «Usuarios».
 
 **Cuentas de demostración** (correo `nombre.apellido@cn-valdecierzo.es`, sin tildes; contraseña de todas: `Valdecierzo-2026!`):
 
@@ -146,8 +159,9 @@ aurea-sentinel/
 │   ├── local.py            prepara la base de datos, carga el histórico, activa el módulo y anota su dirección
 │   ├── db.py · migrate.py · config.py   conexión SQLite, migraciones y rutas
 │   ├── api/                operaciones: login, segundo factor, registro, datos públicos, lecturas e histórico, alarmas,
-│   │                       equipo, ingesta, permisos, tareas e incidencias (trabajo.py) y registro de auditoría (registro.py)
-│   ├── migrations/         001_esquema · 002_catalogo (áreas, roles, 36 sensores) · 003_segundo_factor
+│   │                       equipo, ingesta, permisos, tareas e incidencias (trabajo.py), registro de auditoría (registro.py),
+│   │                       administración (administracion.py) y panel de cumplimiento (cumplimiento.py)
+│   ├── migrations/         001_esquema · 002_catalogo (áreas, roles, 36 sensores) · 003_segundo_factor · 004_administrador (historial de umbrales)
 │   ├── seguridad.py        Argon2id, tokens, política de contraseñas
 │   ├── totp.py · qr.py · doble_factor.py   códigos de 6 dígitos, código QR y desafío
 │   ├── ingesta.py · claves.py   firma, validación de lecturas, alarmas y claves de firma
@@ -159,12 +173,14 @@ aurea-sentinel/
 ├── cliente/                ventanas de la aplicación de escritorio (PySide6)
 │   ├── modelo/             sesión, comunicación con el módulo de datos, formato de cifras y fechas, menús por rol
 │   ├── vista/              acceso, login, registro, verificación, panel, histórico, equipo y tareas, Mi turno,
-│   │                       incidencia, alarmas, gráficas, tarjetas y estilos
-│   └── controlador/        acceso (con segundo paso), sesión abierta, Supervisor, Técnico y arranque
+│   │                       incidencia, alarmas, usuarios, sensores del Administrador, reautenticación,
+│   │                       registro de auditoría, cumplimiento, gráficas, tarjetas y estilos
+│   └── controlador/        acceso (con segundo paso), sesión abierta, Supervisor, Técnico, Auditor, Administrador y arranque
 ├── scripts/                PDF de las actas, diagramas UML, capturas del Kanban, resultados de T14 y copia de este documento
 ├── equipo/                 ficha de cada miembro (tarea asignada y usuario de GitHub)
-├── tests/                  594 pruebas
-├── docs/                   resultados de las pruebas de T14 y manual de usuario (con sus capturas)
+├── tests/                  676 pruebas
+├── docs/                   memoria final, guion de la defensa, resultados de T14 y de T20 (con capturas en 3 resoluciones)
+│                           y manual de usuario (con sus capturas)
 ├── DOCUMENTACION.md        este documento
 └── .github/                plantillas de issue y de pull request, y el flujo que construye el .exe
 ```
@@ -180,6 +196,8 @@ aurea-sentinel/
 **Tareas e incidencias (T15).** `POST /tareas` comprueba que el técnico es del Supervisor y que el sensor (o la alarma) es de su área; `PATCH /tareas/{id}/estado` solo lo hace el técnico al que está asignada, y al pasar a «hecha» se guarda la fecha de cierre. `POST /incidencias` exige que el sensor esté asignado al técnico y, si hay tarea, que sea suya y del mismo sensor; una lectura manual necesita un valor dentro del rango físico. La respuesta incluye el último valor del sistema y la diferencia. `POST /alarmas/{id}/reconocer` solo vale para alarmas abiertas del área del Supervisor. Todo queda en `evento_auditoria`.
 
 **Registro encadenado (T16).** Cada evento guarda `hash_anterior` y `hash` = SHA-256 de la huella anterior y de su contenido (instante, actor, acción, recurso, resultado y detalle). Antes de leer la última huella se reserva la escritura (`BEGIN IMMEDIATE`), así que dos peticiones a la vez no pueden enlazar con el mismo evento. `verificar` recorre el registro y dice el primer evento roto: cambiado, borrado o colado sin huella. La exportación es un CSV con una cabecera (fecha, número de eventos, estado de la cadena y última huella) y, en la última línea, su firma HMAC-SHA256; `POST /auditoria/comprobar-firma` comprueba que nadie lo ha tocado. Los eventos anteriores al Sprint 3, sin huella, se cuentan aparte.
+
+**Administrador y cumplimiento (T19).** Las operaciones que cambian identidades o umbrales (`POST /admin/cuentas`, `PATCH /admin/cuentas/{id}`, `POST /admin/sensores` y `PATCH /admin/sensores/{tag}/umbrales`) piden en el cuerpo el código TOTP de la propia sesión (`codigo_mfa`): `doble_factor.verificar_directo` lo comprueba sin crear un desafío nuevo y el intento, bueno o malo, queda en el registro (`reautenticacion_mfa` o `reautenticacion_fallida`). Cada cambio de umbral guarda en `historial_umbral` los valores de antes y de después, quién lo hizo y una justificación de al menos 10 caracteres. `GET /admin/solicitudes`, `POST /admin/cuentas/{id}/aprobar` y `/rechazar` gestionan las cuentas pendientes. `GET /cumplimiento/resumen` da al Auditor la cobertura del segundo factor, los inicios de sesión fallidos, los bloqueos, las lecturas rechazadas, los cambios de configuración, la integridad del registro y la disponibilidad del dato por área, siempre agregados.
 
 **Datos de prueba.** `servidor/historico.py` genera 30 días de lecturas (una cada 5 minutos, unas 311.000 filas) con el mismo modelo que el simulador y una semilla fija, así que sale siempre igual.
 
@@ -236,13 +254,17 @@ aurea-sentinel/
 | Incidencias | Crear | — | Sobre sus sensores | — | — | Hecho (T15) |
 | | Ver | Las de su equipo | Las suyas | Solo lectura, sin nombres | — | Hecho (T15) |
 | Cuentas | Solicitar | Cualquiera, sin sesión | | | | Hecho (Sprint 1) |
-| | Aprobar, bloquear, editar | — | — | — | Sí | Sprint 4 |
-| Vínculos supervisor → técnico | Asignar | — | — | — | Sí | Sprint 4 (hoy los fija la demo) |
+| | Aprobar, rechazar | — | — | — | Sí | Hecho (T19) |
+| | Crear, editar y bloquear | — | — | — | Sí, con código de 6 dígitos | Hecho (T19) |
+| Vínculos supervisor → técnico | Ver | — | — | — | Sí | Hecho (T19) |
+| | Asignar | — | — | — | Sí, al aprobar o editar una cuenta | Hecho (T19) |
 | Sensores y umbrales | Ver inventario | — | — | Solo lectura | Sí | Hecho (T11) |
-| | Editar umbral | — | — | — | Sí, con motivo y segundo factor | Sprint 4 |
+| | Alta de sensor | — | — | — | Sí, con motivo y código de 6 dígitos | Hecho (T19) |
+| | Editar umbral | — | — | — | Sí, con motivo y código de 6 dígitos | Hecho (T19) |
+| Panel de cumplimiento | Ver | — | — | Sí, solo agregados | — | Hecho (T19) |
 | Equipo | Ver técnicos del supervisor | Su equipo | — | — | — | Hecho (T11) |
-| Registro de auditoría | Ver | — | — | Todo, con nombres ocultos | Solo sus propios eventos | Hecho en el servidor (T16); ventana en el Sprint 4 |
-| | Verificar y exportar | — | — | Sí (CSV firmado) | — | Hecho en el servidor (T16); ventana en el Sprint 4 |
+| Registro de auditoría | Ver | — | — | Todo, con nombres ocultos | Solo sus propios eventos | Hecho (servidor T16, ventanas T19) |
+| | Verificar y exportar | — | — | Sí (CSV firmado) | — | Hecho (servidor T16, ventanas T19) |
 
 Regla general: en cada petición el módulo de datos comprueba **rol**, luego **área o vínculo**, y solo entonces consulta datos. Si algo no coincide responde «prohibido» y lo anota en el registro.
 
@@ -250,7 +272,7 @@ Regla general: en cada petición el módulo de datos comprueba **rol**, luego **
 
 ## 7. Pruebas
 
-**594 pruebas en verde**, repetidas varias veces seguidas sin fallos intermitentes. **Cobertura del 94 %** en `servidor`, `simulador`, `cliente/modelo` y `cliente/controlador` (medida el 25/11/2026 sobre `develop` con el Sprint 3, con las pruebas repartidas en procesos como en GitHub Actions); el requisito RNF-08 pide al menos el 70 %.
+**676 pruebas en verde** (así lo anotó T20 el 04/12/2026). **Cobertura del 94 %** en `servidor`, `simulador`, `cliente/modelo` y `cliente/controlador`, medida el 25/11/2026 sobre `develop` con el Sprint 3 y con las pruebas repartidas en procesos como en GitHub Actions; no se ha vuelto a medir con el código del Sprint 4. El requisito RNF-08 pide al menos el 70 %.
 
 | Archivo | Pruebas | Qué comprueba |
 |---|---|---|
@@ -282,6 +304,12 @@ Regla general: en cada petición el módulo de datos comprueba **rol**, luego **
 | **T17** `test_vistas_sprint3.py` | 26 | Ventanas 06, 07 y 08, alarmas e incidencias con datos de ejemplo |
 | `test_controlador_tecnico.py` | 13 | Las ventanas del Sprint 3 contra el servidor real: asignar, reconocer, mover tareas y registrar |
 | **T18** `test_integracion.py` | 9 | 8 flujos completos entre roles (cada uno termina con el registro íntegro) y el manual de usuario |
+| **T19** `test_administracion.py` | 38 | Cuentas pendientes, alta y edición, vínculos, alta de sensores, umbrales con historial, reautenticación y permisos del Administrador |
+| `test_cumplimiento.py` | 8 | Los indicadores del panel de cumplimiento, la disponibilidad de las 9 áreas y que solo entra el Auditor |
+| `test_controlador_administrador.py` | 8 | Las ventanas de usuarios y sensores contra el servidor real |
+| `test_controlador_auditor.py` | 4 | Las ventanas de cumplimiento y registro contra el servidor real |
+| **T20** `test_vistas_sprint4.py` | 23 | Los arreglos de las pruebas en 3 resoluciones y con los 4 roles |
+| `test_rendimiento.py` | 1 | El histórico de 30 días de un sensor responde en menos de 2 s |
 
 Las pruebas **nunca tocan los datos del usuario**: usan una base SQLite temporal (`AUREA_BD` apunta a una carpeta temporal) que se recrea desde cero antes de cada prueba, y no cargan los 30 días de histórico (`AUREA_SIN_HISTORICO`). El resultado de cada caso de T14 está en `docs/Resultados T14.md`.
 
@@ -297,6 +325,8 @@ Con el módulo de datos real, una base de datos nueva y el simulador firmado com
 
 **Flujos entre roles (Sprint 3, T18):** el Supervisor asigna, el Técnico registra y el Supervisor lo ve; una alarma se abre, se reconoce, se atiende y se cierra sola; nadie se sale de lo suyo; el Auditor verifica y exporta; entrada con segundo factor; desde el cliente de escritorio; sesión caducada; y una jornada con mucha actividad a la vez.
 
+**Pruebas finales (Sprint 4, T20, 04/12/2026):** los cuatro roles en 1280×720, 1920×1080 y 2560×1440 (con la escala de Windows al 150 % en la mayor), el histórico de 30 días de un sensor en 0,05 a 0,09 s con las 311.076 lecturas de la base de demostración, y el ejecutable en una carpeta vacía y sin Python en el entorno: arranca en 11,5 s la primera vez y 5,8 s las siguientes, el Técnico entra y recibe sus datos, los otros tres roles llegan al segundo factor, el simulador envía lecturas firmadas y al cerrar no queda ningún proceso abierto. Se encontraron y arreglaron 9 fallos (por ejemplo, editar una cuenta cambiaba el rol a Supervisor, y con la ventana por debajo de 1366 px no se podía cerrar sesión). El detalle y las capturas están en `docs/Resultados T20.md`.
+
 **Prueba con el `.exe` en Windows (17/11/2026):** las ventanas se abrieron en una pantalla real; el Técnico entra solo con la contraseña y ve su sesión con nombre, rol, área y supervisor, y la Supervisora escanea el QR con una aplicación autenticadora, entra con el código y ve su panel.
 
 ---
@@ -310,17 +340,27 @@ Con el módulo de datos real, una base de datos nueva y el simulador firmado com
 4. Product Backlog con el Sprint Backlog del Sprint 3, las horas reales y la lista de requisitos al día: RF-06, RF-07, RF-08 y RF-09 pasan a cumplidos.
 5. Actas nº 08 (planificación, 20/11), 09 (sesión de trabajo, 24/11), 10 (seguimiento, 24/11), 11 (revisión y retrospectiva, 25/11) y 12 (cierre y entrega, 26/11), firmadas por los cuatro.
 
-**Pendiente para cerrar el Sprint 3:** la autoevaluación por pares (cada persona sube la suya).
+**Hecho en el Sprint 4 (30/11 al 13/12):**
+1. T19 (Auditor y Administrador) fusionada en `develop` el 04/12 (pull request #73).
+2. Pruebas finales de T20: 3 resoluciones con los 4 roles, rendimiento del histórico y ejecutable en una carpeta vacía, con 9 fallos arreglados (pull request #74, abierta y pendiente de revisión). 676 pruebas en verde.
+3. Manual de usuario completo, con el Auditor y el Administrador (`docs/Manual de usuario.md`).
+4. Memoria final y guion de la defensa (`docs/Memoria final.md`, `docs/Guion de la defensa.md`) y esta documentación al día.
 
-**Observación para el Sprint 4:** con una firma válida, la ingesta acepta un valor `true` o un número escrito como texto (lo encontró T14); se corrige declarando el campo como número estricto.
+**Pendiente para cerrar el Sprint 4:**
+- Probar el `.exe` en un equipo o máquina virtual donde nunca se haya instalado Python.
+- Fusionar la pull request de T20 y, con ella, cerrar el tablero (Done) y pasar `develop` a `main`.
+- Actas del Sprint 4, Product Backlog con las horas reales y lista de requisitos, y las dos capturas del tablero.
+- Pasar `main` a `production` cuando se confirme el `.exe`.
+- La autoevaluación por pares, que sube cada persona.
+- Cada persona rellena su apartado del guion de la defensa.
 
-**Sprint 4 (30/11 al 13/12):** Auditor y Administrador (T19) y pruebas finales, instalación portable y memoria (T20).
+**Observación abierta de T14:** con una firma válida, la ingesta acepta un valor `true` o un número escrito como texto; se corrige declarando el campo como número estricto.
 
 ---
 
 ## 10. GitHub, tablero y acta
 
-**Repositorio:** público, `JUANJOIC005/aurea-sentinel`. Ramas: `main` (versión entregada), `develop` (integración), `production` y una rama `tarea/Txx` por tarea. Cada tarea entra en `develop` con una pull request que cierra su issue; el Sprint 1 pasó a `main` con la pull request #32 (etiqueta `v0.1.0`). Las tareas del Sprint 2 entraron en `develop` el 12/11 en este orden: T11 (pull request #52), T12 (#53), T13 (#54) y T14 (#55). Las del Sprint 3, el 25/11: T15 (#65), T16 (#68), T17 (#66) y T18 (#64).
+**Repositorio:** público, `JUANJOIC005/aurea-sentinel`. Ramas: `main` (versión entregada), `develop` (integración), `production` y una rama `tarea/Txx` por tarea. Cada tarea entra en `develop` con una pull request que cierra su issue; el Sprint 1 pasó a `main` con la pull request #32 (etiqueta `v0.1.0`). Las tareas del Sprint 2 entraron en `develop` el 12/11 en este orden: T11 (pull request #52), T12 (#53), T13 (#54) y T14 (#55). Las del Sprint 3, el 25/11: T15 (#65), T16 (#68), T17 (#66) y T18 (#64). Las del Sprint 4: T19 (#73, el 04/12) y T20 (#74, pendiente de revisión).
 
 **Rama `production`:** contiene el código y el ejecutable ya compilado, `AUREA Sentinel.exe`, para abrirlo sin compilar. La rama `main` es la de pruebas y compilación: al subir a `main`, GitHub Actions pasa las pruebas y construye el `.exe`.
 
