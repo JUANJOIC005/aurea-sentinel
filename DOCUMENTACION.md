@@ -33,7 +33,7 @@ Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrit
 | Tarea | Responsable | Qué es | Estado |
 |---|---|---|---|
 | T19 | Sergio (servidor) y Juan José (ventanas) | Auditor y Administrador | Hecha y fusionada en `develop` el 04/12/2026 (pull request #73). Servidor: aprobar y rechazar cuentas, crear y editar cuentas, vínculos Supervisor–Técnico, alta de sensores, edición de umbrales con justificación e historial, y el panel de cumplimiento del Auditor. Ventanas: usuarios, sensores, reautenticación, registro de auditoría y cumplimiento. 58 pruebas |
-| T20 | Itzel (pruebas e instalación) y Gonzalo (memoria y guion) | Pruebas finales, instalación portable, memoria y guion de la defensa | Pull request #74 abierta, pendiente de revisión. Itzel: 3 resoluciones, rendimiento, ejecutable, 9 fallos arreglados y manual completo, 24 pruebas (`docs/Resultados T20.md`). Gonzalo: memoria final y guion de la defensa, como documento aparte para Canvas (no van en el repositorio). Falta probar el `.exe` en un equipo donde nunca se haya instalado Python |
+| T20 | Itzel (pruebas e instalación) y Gonzalo (memoria y guion) | Pruebas finales, instalación portable, memoria y guion de la defensa | Pull request #74 fusionada el 09/12. Itzel: 3 resoluciones, rendimiento, ejecutable, 9 fallos arreglados y manual completo, 24 pruebas (`docs/Resultados T20.md`). Gonzalo: memoria final y guion de la defensa, como documento aparte para Canvas (no van en el repositorio). Falta probar el `.exe` de `production` en un equipo donde nunca se haya instalado Python |
 
 **Pruebas:** 676 en verde (144 del Sprint 1, 342 del Sprint 2, 108 del Sprint 3 y 82 del Sprint 4).
 
@@ -342,15 +342,14 @@ Con el módulo de datos real, una base de datos nueva y el simulador firmado com
 
 **Hecho en el Sprint 4 (30/11 al 13/12):**
 1. T19 (Auditor y Administrador) fusionada en `develop` el 04/12 (pull request #73).
-2. Pruebas finales de T20: 3 resoluciones con los 4 roles, rendimiento del histórico y ejecutable en una carpeta vacía, con 9 fallos arreglados (pull request #74, abierta y pendiente de revisión). 676 pruebas en verde.
+2. Pruebas finales de T20: 3 resoluciones con los 4 roles, rendimiento del histórico y ejecutable en una carpeta vacía, con 9 fallos arreglados (pull request #74, fusionada el 09/12). 676 pruebas en verde. `develop` a `main` (pull request #75) y `main` a `production` (pull request #76) hechas el 09/12.
 3. Manual de usuario completo, con el Auditor y el Administrador (`docs/Manual de usuario.md`).
 4. Memoria final y guion de la defensa, como documento aparte para Canvas (no van en el repositorio), y esta documentación al día.
 
 **Pendiente para cerrar el Sprint 4:**
-- Probar el `.exe` en un equipo o máquina virtual donde nunca se haya instalado Python.
-- Fusionar la pull request de T20 y, con ella, cerrar el tablero (Done) y pasar `develop` a `main`.
-- Actas del Sprint 4, Product Backlog con las horas reales y lista de requisitos, y las dos capturas del tablero.
-- Pasar `main` a `production` cuando se confirme el `.exe`.
+- Probar el `.exe` en un equipo o máquina virtual donde nunca se haya instalado Python (el de `production` no se ha podido probar a mano todavía).
+- Mover las tarjetas de T19 y T20 a Done en el tablero (siguen en Sprint Backlog aunque las tareas están fusionadas).
+- Actas del Sprint 4, Product Backlog con las horas reales y lista de requisitos, y las dos capturas del tablero (la de inicio, del 30/11, no se hizo a tiempo: se reconstruye con el historial de estados y se indica que se generó después).
 - La autoevaluación por pares, que sube cada persona.
 - Cada persona rellena su apartado del guion de la defensa.
 
@@ -360,7 +359,7 @@ Con el módulo de datos real, una base de datos nueva y el simulador firmado com
 
 ## 10. GitHub, tablero y acta
 
-**Repositorio:** público, `JUANJOIC005/aurea-sentinel`. Ramas: `main` (versión entregada), `develop` (integración), `production` y una rama `tarea/Txx` por tarea. Cada tarea entra en `develop` con una pull request que cierra su issue; el Sprint 1 pasó a `main` con la pull request #32 (etiqueta `v0.1.0`). Las tareas del Sprint 2 entraron en `develop` el 12/11 en este orden: T11 (pull request #52), T12 (#53), T13 (#54) y T14 (#55). Las del Sprint 3, el 25/11: T15 (#65), T16 (#68), T17 (#66) y T18 (#64). Las del Sprint 4: T19 (#73, el 04/12) y T20 (#74, pendiente de revisión).
+**Repositorio:** público, `JUANJOIC005/aurea-sentinel`. Ramas: `main` (versión entregada), `develop` (integración), `production` y una rama `tarea/Txx` por tarea. Cada tarea entra en `develop` con una pull request que cierra su issue; el Sprint 1 pasó a `main` con la pull request #32 (etiqueta `v0.1.0`). Las tareas del Sprint 2 entraron en `develop` el 12/11 en este orden: T11 (pull request #52), T12 (#53), T13 (#54) y T14 (#55). Las del Sprint 3, el 25/11: T15 (#65), T16 (#68), T17 (#66) y T18 (#64). Las del Sprint 4: T19 (#73, el 04/12) y T20 (#74, el 09/12); `develop` pasó a `main` con la #75 y a `production` con la #76, ambas el 09/12.
 
 **Rama `production`:** contiene el código y el ejecutable ya compilado, `AUREA Sentinel.exe`, para abrirlo sin compilar. La rama `main` es la de pruebas y compilación: al subir a `main`, GitHub Actions pasa las pruebas y construye el `.exe`.
 
