@@ -346,11 +346,14 @@ Con el módulo de datos real, una base de datos nueva y el simulador firmado com
 3. Manual de usuario completo, con el Auditor y el Administrador (`docs/Manual de usuario.md`).
 4. Memoria final y guion de la defensa, como documento aparte para Canvas (no van en el repositorio), y esta documentación al día.
 
+**Hecho al cierre (11-13/12):**
+5. Tarjetas de T19 y T20 movidas a Done en el tablero (20/20); dos capturas del Kanban (la de inicio, del 30/11, no se hizo a tiempo, así que se reconstruyó el 11/12 con el historial de estados y queda indicado que se generó después).
+6. Actas nº 13 a 17 del Sprint 4, firmadas por los cuatro.
+7. Product Backlog con el Sprint Backlog del Sprint 4, las horas reales de cada persona y lista de requisitos actualizados: los 20 requisitos (12 RF y 8 RNF) quedan cumplidos.
+
 **Pendiente para cerrar el Sprint 4:**
-- Probar el `.exe` en un equipo o máquina virtual donde nunca se haya instalado Python (el de `production` no se ha podido probar a mano todavía).
-- Mover las tarjetas de T19 y T20 a Done en el tablero (siguen en Sprint Backlog aunque las tareas están fusionadas).
-- Actas del Sprint 4, Product Backlog con las horas reales y lista de requisitos, y las dos capturas del tablero (la de inicio, del 30/11, no se hizo a tiempo: se reconstruye con el historial de estados y se indica que se generó después).
-- La autoevaluación por pares, que sube cada persona.
+- Probar el `.exe` de `production` en un equipo o máquina virtual donde nunca se haya instalado Python.
+- La autoevaluación por pares, que sube cada persona a Canvas.
 - Cada persona rellena su apartado del guion de la defensa.
 
 **Observación abierta de T14:** con una firma válida, la ingesta acepta un valor `true` o un número escrito como texto; se corrige declarando el campo como número estricto.
