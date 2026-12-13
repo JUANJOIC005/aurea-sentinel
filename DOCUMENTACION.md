@@ -39,7 +39,7 @@ Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrit
 
 **Lo que ya se ve en la aplicación:** acceso con segundo paso; para el **Supervisor**, el panel en directo, el histórico, «Equipo y tareas» y las alarmas; para el **Técnico**, «Mi turno», el registro de incidencias y su histórico de 7 días; para el **Auditor**, el panel de cumplimiento, el registro de auditoría (consultar, verificar y exportar) y el histórico de las 9 áreas; para el **Administrador**, la gestión de usuarios y vínculos, los sensores con sus umbrales y su propia actividad.
 
-**Cierre del Sprint 4:** lo hace el Scrum Master, Sergio, con T19 y T20 fusionadas: actas del Sprint 4, Product Backlog y lista de requisitos, capturas del tablero al inicio y al final, paso de `develop` a `main` y, tras confirmar el `.exe`, a `production`.
+**Cierre del Sprint 4:** hecho por el Scrum Master, Sergio, con T19 y T20 fusionadas: actas nº 13 a 17, Product Backlog y lista de requisitos, capturas del tablero al inicio y al final, paso de `develop` a `main` y de `main` a `production` con el `.exe` nuevo.
 
 ---
 
@@ -47,7 +47,7 @@ Qué se ha hecho, cómo se ha instalado, cómo se usa y qué falta. Está escrit
 
 AUREA Sentinel es una **aplicación totalmente local**: un único programa que funciona en el propio equipo, con su base de datos SQLite en un archivo. No usa servicios externos, ni la nube, ni conexión a internet, y no hay que instalar, contratar ni configurar ningún servidor. La parte que atiende las peticiones (`servidor/`) es un módulo interno del programa: solo responde al propio equipo (`127.0.0.1`) y se para al cerrar la aplicación.
 
-**Para usarla (Windows):** descargar `AUREA Sentinel.exe` de la rama `production` del repositorio y abrirlo con doble clic. La primera vez crea su base de datos en `%APPDATA%\AUREA Sentinel\`, las 18 cuentas de demostración y **30 días de lecturas** de los 36 sensores (tarda unos 4 segundos y la base ocupa unos 33 MB). El `.exe` no está firmado digitalmente: Windows (SmartScreen o Defender) puede avisar la primera vez; hay que elegir «Más información → Ejecutar de todas formas». Lo construye GitHub Actions (`.github/workflows/exe.yml`) con Python 3.14. El `.exe` de `production` es el del Sprint 4, construido por GitHub Actions el 09/12/2026 a partir de `main`.
+**Para usarla (Windows):** descargar `AUREA Sentinel.exe` de la rama `production` del repositorio y abrirlo con doble clic. La primera vez crea su base de datos en `%APPDATA%\AUREA Sentinel\`, las 18 cuentas de demostración y **30 días de lecturas** de los 36 sensores (con el `.exe`, el primer arranque tarda unos 11 segundos y los siguientes unos 6; la base ocupa unos 33 MB). El `.exe` no está firmado digitalmente: Windows (SmartScreen o Defender) puede avisar la primera vez; hay que elegir «Más información → Ejecutar de todas formas». Lo construye GitHub Actions (`.github/workflows/exe.yml`) con Python 3.14. El `.exe` de `production` es el del Sprint 4, construido por GitHub Actions el 09/12/2026 a partir de `main`.
 
 **Para desarrollar (Debian 13):** todo viene de `apt`, sin pip (Debian trae Python 3.13; el `.exe` se construye con 3.14, y el código funciona con ambas).
 
@@ -70,7 +70,7 @@ Con pip, en un entorno virtual: `python3 -m venv .venv && .venv/bin/pip install 
 
 ### Base de datos
 
-Un único archivo SQLite: `~/.local/share/AUREA Sentinel/aurea sentinel.db` en Linux y `%APPDATA%\AUREA Sentinel\aurea sentinel.db` en Windows (se cambia con la variable `AUREA_BD`). Se crea y se actualiza sola al abrir la aplicación con las migraciones de `servidor/migrations/` (001 esquema, 002 catálogo, 003 segundo factor y sensores de cada técnico). Para empezar de cero basta con borrar el archivo.
+Un único archivo SQLite: `~/.local/share/AUREA Sentinel/aurea sentinel.db` en Linux y `%APPDATA%\AUREA Sentinel\aurea sentinel.db` en Windows (se cambia con la variable `AUREA_BD`). Se crea y se actualiza sola al abrir la aplicación con las migraciones de `servidor/migrations/` (001 esquema, 002 catálogo, 003 segundo factor y sensores de cada técnico, 004 administrador e historial de umbrales). Para empezar de cero basta con borrar el archivo.
 
 ### Cómo se construye el `.exe`
 
@@ -203,11 +203,12 @@ aurea-sentinel/
 
 **Registro.** La cuenta se guarda como «pendiente». Los técnicos eligen su supervisor y heredan su área (lo comprueba la propia base de datos). Si el correo ya existe, la respuesta es igual que si no existiera.
 
-**Ventanas.** Copian los mockups: azul `#0B2D5B`, tarjetas blancas, menú lateral con pie de usuario, avatar con insignia de rol, barra de estado azul. Por debajo de 1366 px el menú queda de iconos (68 px) y se oculta el indicador de estado de la cabecera. Las secciones que aún no existen muestran un marcador que dice en qué sprint llegan.
+**Ventanas.** Copian los mockups: azul `#0B2D5B`, tarjetas blancas, menú lateral con pie de usuario, avatar con insignia de rol, barra de estado azul. Por debajo de 1366 px el menú queda de iconos (68 px) y se oculta el indicador de estado de la cabecera.
 
 **Diferencias con los mockups** (a propósito, para no mostrar cosas que no corresponden):
-- La cabecera dice «Servidor conectado» en vez de «Datos en vivo». Los datos en vivo ya existen en el panel del Supervisor; el rótulo de la cabecera se cambia en un sprint posterior.
-- El pie del menú no dice «MFA verificado»: la verificación ya existe, pero el pie todavía no lo muestra.
+- La cabecera dice «Servidor conectado» en vez de «Datos en vivo». Los datos en vivo existen en el panel del Supervisor, pero el rótulo de la cabecera no se ha cambiado.
+- El pie del menú no dice «MFA verificado»: la verificación existe, pero el pie no lo muestra.
+- El menú del Supervisor tiene «Informes del área», como en el mockup, pero esa sección no tiene ventana propia: ninguna tarea del backlog la cubría y, al abrirla, sale un aviso de que estaba prevista para el Sprint 4. Los datos del área se exportan desde el histórico con «Exportar CSV».
 - La barra de estado no muestra «TLS 1.3»: todo es local y no sale del equipo.
 - El diálogo de incidencia (mockup 08) no adjunta ficheros (certificado o foto): el servidor no guarda ficheros. La referencia del certificado se escribe en las observaciones.
 - El logo es el oficial de AUREA AUDIT, sacado del PDF de imagen corporativa entregado en Canvas (`cliente/recursos/aurea_isotipo.png`, solo la «A»). Es una imagen de 590×475 px: se ve nítida en los paneles de acceso, pero convendría tener el original en vector.
@@ -347,11 +348,11 @@ Con el módulo de datos real, una base de datos nueva y el simulador firmado com
 4. Memoria final y guion de la defensa, como documento aparte para Canvas (no van en el repositorio), y esta documentación al día.
 
 **Hecho al cierre (11-13/12):**
-5. Tarjetas de T19 y T20 movidas a Done en el tablero (20/20); dos capturas del Kanban (la de inicio, del 30/11, no se hizo a tiempo, así que se reconstruyó el 11/12 con el historial de estados y queda indicado que se generó después).
+5. Tarjetas de T19 y T20 movidas a Done en el tablero (20/20). Capturas del Kanban: la de inicio (la del 30/11 no se hizo a tiempo, así que se reconstruyó el 11/12 con el historial de estados y queda indicado que se generó después) y la final, también en vista de tabla para ver las 20 tareas a la vez.
 6. Actas nº 13 a 17 del Sprint 4, firmadas por los cuatro.
 7. Product Backlog con el Sprint Backlog del Sprint 4, las horas reales de cada persona y lista de requisitos actualizados: los 20 requisitos (12 RF y 8 RNF) quedan cumplidos.
 
-**Pendiente para cerrar el Sprint 4:**
+**Pendiente fuera del backlog:**
 - Probar el `.exe` de `production` en un equipo o máquina virtual donde nunca se haya instalado Python.
 - La autoevaluación por pares, que sube cada persona a Canvas.
 - Cada persona rellena su apartado del guion de la defensa.
@@ -372,10 +373,10 @@ Con el módulo de datos real, una base de datos nueva y el simulador firmado com
 
 **Protección de `main`:** GitHub no la permite en repositorios privados con cuenta gratuita; el repositorio es público y la norma es que solo el Scrum Master del sprint fusiona en `main`.
 
-**Tablero Kanban:** https://github.com/users/JUANJOIC005/projects/1, con las 20 issues. Desde el 12/11/2026 sus columnas son las que pide la rúbrica: *Sprint Backlog · To Do · Doing · Done* (antes eran Por hacer · En curso · En revisión · Hecho). La captura de inicio del Sprint 2 se reconstruyó ese día con el historial de cambios de estado del tablero, porque no se hizo el 02/11, y la propia imagen lo indica. Las capturas se generan con `python3 scripts/kanban_captura.py <salida.png> "texto"`: dibuja el tablero real (código, título, responsable, horas y prioridad de cada tarea, totales por columna y fecha y hora de la captura). Siempre sale con la fecha real y no se retoca.
+**Tablero Kanban:** https://github.com/users/JUANJOIC005/projects/1, con las 20 issues. Desde el 12/11/2026 sus columnas son las que pide la rúbrica: *Sprint Backlog · To Do · Doing · Done* (antes eran Por hacer · En curso · En revisión · Hecho). La captura de inicio del Sprint 2 se reconstruyó ese día con el historial de cambios de estado del tablero, porque no se hizo el 02/11, y la propia imagen lo indica. Hasta el Sprint 3 las capturas se generaban con `python3 scripts/kanban_captura.py <salida.png> "texto"`, que dibuja el tablero real (código, título, responsable, horas y prioridad de cada tarea, totales por columna y fecha y hora de la captura). Desde el Sprint 4 son capturas de pantalla del propio tablero en GitHub.
 
-**Actas:** se hacen con la plantilla de actas de AUREA AUDIT (`scripts/actas_pdf.py` genera las del Sprint 1). Las del Sprint 2 son la nº 04 a la 07 y las del Sprint 3, la nº 08 a la 12, redactadas por el Scrum Master de cada sprint con la fecha, la hora, el lugar, los asistentes y los acuerdos de cada reunión, y firmadas por los cuatro.
+**Actas:** se hacen con la plantilla de actas de AUREA AUDIT (`scripts/actas_pdf.py` genera las del Sprint 1). Las del Sprint 2 son la nº 04 a la 07, las del Sprint 3, la nº 08 a la 12, y las del Sprint 4, la nº 13 a la 17, redactadas por el Scrum Master de cada sprint con la fecha, la hora, el lugar, los asistentes y los acuerdos de cada reunión, y firmadas por los cuatro.
 
-**Product Backlog y lista de requisitos:** el Product Backlog (Excel, con la plantilla del profesor) y la lista de requisitos (PDF) se actualizan al cierre de cada sprint y se entregan junto con el resto. Los de cada sprint se entregan con el resto: el Excel lleva una hoja de Sprint Backlog por sprint, las horas reales y la hoja de requisitos, y la lista de requisitos va también en PDF.
+**Product Backlog y lista de requisitos:** el Product Backlog (Excel, con la plantilla del profesor) y la lista de requisitos (PDF) se actualizan al cierre de cada sprint y se entregan con el resto: el Excel lleva una hoja de Sprint Backlog por sprint, las horas reales y la hoja de requisitos, y la lista de requisitos va también en PDF.
 
-**Entregables del Sprint 2 en Canvas** («SPRINT 2 - DESARROLLO», hasta el 15 de noviembre a las 23:59): todas las actas de reunión del sprint en PDF; dos capturas del tablero Kanban (estado de todas las tareas al inicio y al final del sprint); enlace a GitHub con la rama principal actualizada y funcionando; copia del proyecto en `.zip` de la última versión funcional; y esta documentación actualizada al final del sprint. Además, cada miembro sube su Excel a la tarea de evaluación entre pares (si falta uno, el equipo entero tiene un 0 en esa parte). La rúbrica puntúa también que el Product Backlog y la lista de requisitos estén actualizados y concuerden con el proyecto, por eso se entregan con el resto.
+**Entregables de cada sprint en Canvas** («SPRINT N - DESARROLLO»; el del Sprint 4, hasta el 13 de diciembre a las 23:59): todas las actas de reunión del sprint en PDF; dos capturas del tablero Kanban (estado de todas las tareas al inicio y al final del sprint); enlace a GitHub con la rama principal actualizada y funcionando; copia del proyecto en `.zip` de la última versión funcional; y esta documentación actualizada al final del sprint. Además, cada miembro sube su Excel a la tarea de evaluación entre pares (si falta uno, el equipo entero tiene un 0 en esa parte). La rúbrica puntúa también que el Product Backlog y la lista de requisitos estén actualizados y concuerden con el proyecto, por eso se entregan con el resto.
