@@ -2,7 +2,7 @@
 
 Prepara la base de datos (la crea si no existe) y levanta la API en 127.0.0.1 con un puerto libre.
 La primera vez, si no hay ninguna cuenta, crea las de demostración de la central ficticia y, si no hay lecturas,
-carga 30 días de histórico de los 36 sensores (unos 3 segundos). Mientras está abierta anota su dirección en
+carga 30 días de histórico de los 40 sensores (unos 3 segundos). Mientras está abierta anota su dirección en
 `servidor.json` para que el simulador, que es otro proceso, sepa dónde enviar las lecturas.
 """
 import os
@@ -55,8 +55,13 @@ def preparar_base_de_datos() -> bool:
             datos_demo.crear_cuentas(conn, datos_demo.password_demo())
             datos_demo.sembrar_trabajo(conn)
             creadas = True
-        if not os.environ.get("AUREA_SIN_HISTORICO") and not historico.hay_lecturas(conn):
-            historico.cargar(conn)
+        else:
+            datos_demo.asignar_sensores(conn)    # sensores nuevos del catálogo a los técnicos de su área
+        if not os.environ.get("AUREA_SIN_HISTORICO"):
+            if not historico.hay_lecturas(conn):
+                historico.cargar(conn)
+            elif historico.sensores_sin_lecturas(conn):
+                historico.cargar(conn, solo_sin_lecturas=True)
     return creadas
 
 

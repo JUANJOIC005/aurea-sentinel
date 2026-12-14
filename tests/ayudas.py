@@ -23,7 +23,7 @@ def sembrar(conexion, tag: str, valores: list[float], paso_s: int = 300, fin: da
 
 
 def sembrar_nominal(conexion, lecturas: int = 24, paso_s: int = 300) -> None:
-    """Lecturas en el valor nominal de los 36 sensores (dos horas con el paso por defecto)."""
+    """Lecturas en el valor nominal de los 40 sensores (dos horas con el paso por defecto)."""
     for s in conexion.execute("SELECT tag, valor_nominal FROM sensor").fetchall():
         sembrar(conexion, s["tag"], [s["valor_nominal"]] * lecturas, paso_s)
 

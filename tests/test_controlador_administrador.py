@@ -61,7 +61,7 @@ def test_aprobar_una_solicitud(admin, crear_usuario):
 def test_cambiar_a_sensores_carga_el_inventario(admin):
     api, ventana, control, secreto = admin
     ventana.mostrar("sensores")
-    assert control.sensores.tabla.rowCount() == 36
+    assert control.sensores.tabla.rowCount() == 40
 
 
 def test_elegir_sensor_muestra_sus_umbrales(admin):
