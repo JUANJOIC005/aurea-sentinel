@@ -153,6 +153,18 @@ El mismo histórico del Supervisor, con los sensores de las 9 áreas y sin expor
 
 Tus propios eventos en el registro de auditoría. Verificar la cadena y exportarla es cosa del Auditor.
 
+### 6.4 Control de acceso
+
+También lo tienen la **Supervisora de A9** (seguridad), en su menú «SEGURIDAD», y el **Auditor**, que solo mira.
+
+![Control de acceso](manual/14_control_acceso.png)
+
+- La imagen es la de la cámara **CAM-01**, que apunta a la entrada de la central: arriba, la cámara y la hora; abajo, su posición y el estado de la barrera. Si un coche espera delante de la barrera bajada, sale **VEHÍCULO ESPERANDO**.
+- Las **flechas** giran e inclinan la cámara; **●** la vuelve a su sitio; **+** y **−** acercan y alejan.
+- **Subir barrera** la levanta y el semáforo se pone en verde; baja sola a los 20 segundos o con **Bajar barrera**.
+- Si el sensor XT-905 detecta a alguien sin identificar, la imagen lo marca con un recuadro rojo.
+- A la derecha, los **últimos movimientos** (quién y a qué hora). Todos quedan también en el registro de auditoría; el Auditor los ve con los nombres ocultos.
+
 ---
 
 ## 7. Problemas frecuentes
