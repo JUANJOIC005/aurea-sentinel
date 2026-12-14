@@ -144,7 +144,7 @@ def test_f17_sensor_que_no_existe(api, conexion):
 def test_f18_inyeccion_sql_en_el_tag(api, conexion):
     r = enviar(api, [lectura("TE-101'; DROP TABLE lectura;--")])
     assert r.status_code == 422
-    assert conexion.execute("SELECT count(*) AS n FROM sensor").fetchone()["n"] == 36
+    assert conexion.execute("SELECT count(*) AS n FROM sensor").fetchone()["n"] == 40
     nada_guardado(conexion)                      # la tabla sigue existiendo y vacía
 
 

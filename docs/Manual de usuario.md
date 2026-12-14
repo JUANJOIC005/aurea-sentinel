@@ -6,7 +6,7 @@ Explica, rol por rol, lo que se puede hacer en la aplicación.
 
 ## 1. Antes de empezar
 
-**Qué es.** AUREA Sentinel supervisa los 36 sensores de la Central Nuclear Valdecierzo (ficticia), repartidos en 9 áreas. Cada persona ve solo lo que le corresponde según su rol y su área.
+**Qué es.** AUREA Sentinel supervisa los 40 sensores de la Central Nuclear Valdecierzo (ficticia), repartidos en 9 áreas. Cada persona ve solo lo que le corresponde según su rol y su área.
 
 **Cómo se abre.** Doble clic en `AUREA Sentinel.exe`. No hay que instalar nada ni hace falta internet. La primera vez tarda unos segundos: prepara la base de datos con las cuentas de demostración, 30 días de lecturas y algunas tareas de ejemplo. Si Windows avisa («Windows protegió su PC»), pulsa **Más información → Ejecutar de todas formas**.
 
