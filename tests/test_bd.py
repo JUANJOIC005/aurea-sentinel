@@ -6,18 +6,17 @@ import pytest
 from servidor import migrate
 
 
-def test_hay_9_areas_4_roles_y_40_sensores(conexion):
+def test_hay_9_areas_4_roles_y_36_sensores(conexion):
     cuenta = lambda t: conexion.execute(f"SELECT count(*) AS n FROM {t}").fetchone()["n"]
     assert cuenta("area") == 9
     assert cuenta("rol") == 4
-    assert cuenta("sensor") == 40
+    assert cuenta("sensor") == 36
 
 
-def test_cada_area_tiene_sus_sensores(conexion):
+def test_cada_area_tiene_4_sensores(conexion):
     filas = conexion.execute("SELECT a.codigo, count(*) AS n FROM sensor s JOIN area a ON a.id = s.area_id"
                              " GROUP BY a.codigo").fetchall()
-    por_area = {f["codigo"]: f["n"] for f in filas}
-    assert por_area == {"A1": 4, "A2": 4, "A3": 4, "A4": 4, "A5": 4, "A6": 4, "A7": 5, "A8": 6, "A9": 5}
+    assert len(filas) == 9 and all(f["n"] == 4 for f in filas)
 
 
 def test_el_valor_nominal_de_cada_sensor_esta_en_rango(conexion):

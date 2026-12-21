@@ -1,4 +1,4 @@
--- AUREA Sentinel · roles, 9 áreas y 40 sensores de la central Valdecierzo (Sprint 1, T03)
+-- AUREA Sentinel · roles, 9 áreas y 36 sensores de la central Valdecierzo (Sprint 1, T03)
 -- Los valores siguen rangos típicos de un reactor de agua a presión de ~1.000 MW.
 
 INSERT INTO rol (id, codigo, nombre) VALUES
@@ -67,16 +67,3 @@ VALUES
     ('NT-902', 'Latencia de la pasarela',          'Latencia',    'ms',     9,     4.0,     0,   1000,    NULL,  NULL,    50.0,   200.0),
     ('NT-903', 'Conexiones rechazadas',            'Eventos',     '1/min',  9,     1.0,     0,  10000,    NULL,  NULL,    50.0,   200.0),
     ('NT-904', 'Paquetes con firma inválida',      'Eventos',     '1/min',  9,     0.0,     0,  10000,    NULL,  NULL,     1.0,     5.0);
-
--- Sensores de entorno y seguridad: humedad exterior, calidad del aire, detección de llama y cámara de acceso
-INSERT INTO sensor
-    (tag, nombre, magnitud, unidad, area_id, valor_nominal, min_fisico, max_fisico,
-     aviso_bajo, alarma_bajo, aviso_alto, alarma_alto)
-VALUES
-    -- A7 · detección de incendio en la sala del diésel (intensidad de la radiación UV/IR de llama)
-    ('BT-705', 'Detección de llama en la sala del diésel','Llama', '%',     7,     1.5,     0,    100,    NULL,  NULL,    15.0,    30.0),
-    -- A8 · entorno exterior y aire de la sala de control
-    ('MT-805', 'Humedad exterior',                 'Humedad',     '%',      8,    65.0,     0,    100,    NULL,  NULL,    92.0,    98.0),
-    ('AT-806', 'Calidad del aire en la sala de control (CO₂)','Calidad del aire','ppm', 8, 650.0, 0, 5000, NULL, NULL, 1000.0, 1500.0),
-    -- A9 · cámara del acceso principal (personas no identificadas detectadas por la cámara)
-    ('XT-905', 'Cámara de acceso principal',       'Intrusión',   '1/min',  9,     0.0,     0,     60,    NULL,  NULL,     1.0,     3.0);

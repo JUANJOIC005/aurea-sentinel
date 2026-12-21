@@ -54,4 +54,4 @@ def test_cambiar_a_registro_carga_eventos_y_verifica(auditor):
 def test_cambiar_a_sensores_carga_el_inventario(auditor):
     api, ventana, control = auditor
     ventana.mostrar("sensores")
-    assert control.sensores.sensor.count() == 40
+    assert control.sensores.sensor.count() == 36

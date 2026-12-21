@@ -29,7 +29,7 @@ def test_el_simulador_envia_firmado_y_el_servidor_guarda(conexion):
     finally:
         d.cerrar()
     assert hechos == 3
-    assert conexion.execute("SELECT count(*) AS n FROM lectura").fetchone()["n"] == 120
+    assert conexion.execute("SELECT count(*) AS n FROM lectura").fetchone()["n"] == 108
 
 
 def test_con_otra_clave_el_servidor_rechaza_y_no_se_guarda_nada(conexion):
@@ -132,4 +132,4 @@ def test_con_destino_bd_no_hace_falta_la_aplicacion(conexion, monkeypatch):
     descubrimiento.retirar()
     monkeypatch.setattr("sys.argv", ["simulador", "--destino", "bd", "--ciclos", "1"])
     simulador.main()
-    assert conexion.execute("SELECT count(*) AS n FROM lectura").fetchone()["n"] == 40
+    assert conexion.execute("SELECT count(*) AS n FROM lectura").fetchone()["n"] == 36

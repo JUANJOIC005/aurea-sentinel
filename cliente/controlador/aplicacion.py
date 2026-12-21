@@ -7,7 +7,6 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from ..modelo.api import ClienteApi
-from ..modelo.menus import secciones_de
 from ..modelo.sesion import Sesion
 from ..vista import estilos
 from ..vista.ventana_acceso import VentanaAcceso
@@ -15,7 +14,6 @@ from ..vista.ventana_base import VentanaBase
 from .acceso import ControladorAcceso
 from .administrador import ControladorAdministrador
 from .auditor import ControladorAuditor
-from .control_acceso import ControladorControlAcceso
 from .sesion import ControladorSesion
 from .supervisor import ControladorSupervisor
 from .tecnico import ControladorTecnico
@@ -33,7 +31,6 @@ class Aplicacion:
         self.control_tecnico: ControladorTecnico | None = None
         self.control_auditor: ControladorAuditor | None = None
         self.control_administrador: ControladorAdministrador | None = None
-        self.control_camara: ControladorControlAcceso | None = None
         self._tic = QTimer()
         self._tic.timeout.connect(self._comprobar_servidor_en_acceso)
 
@@ -59,8 +56,6 @@ class Aplicacion:
             self.control_auditor = ControladorAuditor(self.api, sesion, self.base)
         elif sesion.usuario.rol == "administrador":
             self.control_administrador = ControladorAdministrador(self.api, sesion, self.base)
-        if any(s.clave == "acceso" for s in secciones_de(sesion.usuario)):
-            self.control_camara = ControladorControlAcceso(self.api, sesion, self.base)
         self.acceso.hide()
         self.base.show()
 
@@ -83,9 +78,6 @@ class Aplicacion:
         if self.control_administrador is not None:
             self.control_administrador.detener()
             self.control_administrador = None
-        if self.control_camara is not None:
-            self.control_camara.detener()
-            self.control_camara = None
         if self.base is not None:
             self.base.close()
             self.base.deleteLater()

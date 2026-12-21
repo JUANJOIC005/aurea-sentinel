@@ -49,9 +49,6 @@ PERMISOS: dict[tuple[str, str], dict[str, str]] = {
     ("vinculos", "ver"): {"administrador": "todo"},
     ("sensores", "editar"): {"administrador": "todo"},
     ("sensores", "crear"): {"administrador": "todo"},
-    # Control del acceso principal (cámara CAM-01 y barrera): solo el Supervisor de A9 entre los supervisores
-    ("acceso", "ver"): {"supervisor": "area", "auditor": "todo", "administrador": "todo"},
-    ("acceso", "operar"): {"supervisor": "area", "administrador": "todo"},
 }
 
 
