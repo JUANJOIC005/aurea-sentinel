@@ -2,7 +2,7 @@
 
 Con la aplicación abierta, envía las lecturas firmadas a su servidor local:
 
-    AUREA Sentinel.exe --simulador                  # una lectura de los 40 sensores cada 5 s, hasta Ctrl+C
+    AUREA Sentinel.exe --simulador                  # una lectura de los 36 sensores cada 5 s, hasta Ctrl+C
     AUREA Sentinel.exe --simulador --ciclos 10 --intervalo 1
     AUREA Sentinel.exe --simulador --destino bd     # sin la aplicación: escribe en la base de datos, sin firma
 """

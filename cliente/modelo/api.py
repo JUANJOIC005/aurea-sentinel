@@ -137,17 +137,6 @@ class ClienteApi:
     def sensores_inventario(self) -> list[dict]:
         return self._llamar("GET", "/sensores")["sensores"]
 
-    # ── Control del acceso principal: cámara CAM-01 y barrera ──
-    def acceso_estado(self) -> dict:
-        return self._llamar("GET", "/acceso/estado")
-
-    def acceso_barrera(self, accion: str) -> dict:
-        """accion: «subir» o «bajar»."""
-        return self._llamar("POST", "/acceso/barrera", json={"accion": accion})
-
-    def acceso_camara(self, giro: float, inclinacion: float, zoom: float) -> dict:
-        return self._llamar("POST", "/acceso/camara", json={"giro": giro, "inclinacion": inclinacion, "zoom": zoom})
-
     # ── Administrador (Sprint 4 · T19, ventanas 12 y 13) ──
     def admin_cuentas(self, rol: str | None = None, estado: str | None = None, busqueda: str | None = None) -> list[dict]:
         return self._llamar("GET", "/admin/cuentas",
