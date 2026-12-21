@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from PySide6.QtWidgets import QPushButton
 
-from cliente.modelo.menus import MENUS, secciones_de
+from cliente.modelo.menus import MENUS
 from cliente.modelo.sesion import Sesion
 from cliente.vista import estilos
 from cliente.vista.componentes import Avatar, InsigniaRol
@@ -52,10 +52,8 @@ def test_todas_las_vistas_muestran_nombre_y_rol(qapp, rol):
 
 def test_el_menu_depende_del_rol(qapp):
     for rol, secciones in MENUS.items():
-        s = sesion(rol)
-        ventana = VentanaBase(s, "127.0.0.1:8000")
-        assert list(ventana.menu._botones) == [x.clave for x in secciones_de(s.usuario)]
-        assert [x.clave for x in secciones] == list(ventana.menu._botones)[:len(secciones)]
+        ventana = VentanaBase(sesion(rol), "127.0.0.1:8000")
+        assert list(ventana.menu._botones) == [s.clave for s in secciones]
         ventana.close()
 
 

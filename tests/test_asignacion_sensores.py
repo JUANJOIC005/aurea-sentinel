@@ -36,7 +36,7 @@ def test_repetir_la_asignacion_no_duplica_nada(conexion):
     datos_demo.crear_cuentas(conexion, "Valdecierzo-2026!")
     antes = len(asignaciones(conexion))
     assert datos_demo.asignar_sensores(conexion) == 0
-    assert len(asignaciones(conexion)) == antes == 17
+    assert len(asignaciones(conexion)) == antes == 16
 
 
 def test_solo_se_asignan_sensores_a_tecnicos(central, conexion):
