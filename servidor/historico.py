@@ -1,4 +1,4 @@
-"""Carga de 30 días de histórico: una lectura cada 5 minutos de los 40 sensores, con sus alarmas.
+"""Carga de 30 días de histórico: una lectura cada 5 minutos de los 36 sensores, con sus alarmas.
 
     python -m servidor.historico               # carga 30 días si la base de datos no tiene lecturas
     python -m servidor.historico --reemplazar  # borra las lecturas y las alarmas y las vuelve a generar
@@ -23,17 +23,8 @@ def hay_lecturas(conn) -> bool:
     return conn.execute("SELECT 1 FROM lectura LIMIT 1").fetchone() is not None
 
 
-def sensores_sin_lecturas(conn) -> list[int]:
-    """Sensores activos que todavía no tienen ninguna lectura (por ejemplo, recién añadidos al catálogo)."""
-    return [f["id"] for f in conn.execute(
-        "SELECT s.id FROM sensor s WHERE s.activo"
-        " AND NOT EXISTS (SELECT 1 FROM lectura l WHERE l.sensor_id = s.id) ORDER BY s.id")]
-
-
-def cargar(conn, dias: int = 30, hasta: datetime | None = None, semilla: int = SEMILLA,
-           solo_sin_lecturas: bool = False) -> dict:
-    """Genera `dias` días de lecturas que terminan en `hasta` (ahora, por defecto) y las guarda.
-    Con `solo_sin_lecturas`, solo para los sensores que aún no tienen ninguna."""
+def cargar(conn, dias: int = 30, hasta: datetime | None = None, semilla: int = SEMILLA) -> dict:
+    """Genera `dias` días de lecturas que terminan en `hasta` (ahora, por defecto) y las guarda."""
     hasta = (hasta or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(second=0, microsecond=0)
     hasta -= timedelta(minutes=hasta.minute % (PASO_S // 60))
     pasos = dias * 86400 // PASO_S
@@ -43,9 +34,6 @@ def cargar(conn, dias: int = 30, hasta: datetime | None = None, semilla: int = S
     sensores = conn.execute(
         "SELECT id, tag, valor_nominal, min_fisico, max_fisico, aviso_bajo, alarma_bajo, aviso_alto, alarma_alto"
         "  FROM sensor WHERE activo ORDER BY id").fetchall()
-    if solo_sin_lecturas:
-        pendientes = set(sensores_sin_lecturas(conn))
-        sensores = [s for s in sensores if s["id"] in pendientes]
     total, alarmas = 0, 0
     for s in sensores:
         simulado = SensorSimulado(

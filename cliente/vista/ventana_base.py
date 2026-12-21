@@ -12,7 +12,7 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (QButtonGroup, QFrame, QHBoxLayout, QLabel, QMainWindow, QPushButton,
                                QStackedWidget, QVBoxLayout, QWidget)
 
-from ..modelo.menus import Seccion, secciones_de
+from ..modelo.menus import MENUS, Seccion
 from ..modelo.sesion import Sesion
 from . import estilos, iconos
 from .componentes import Avatar, BarraEstado, InsigniaRol, etiqueta
@@ -81,7 +81,7 @@ class MenuLateral(QFrame):
         self._grupo.setExclusive(True)
         self._rotulos: list[QLabel] = []
         grupo_actual = None
-        for seccion in secciones_de(sesion.usuario):
+        for seccion in MENUS[sesion.usuario.rol]:
             if seccion.grupo != grupo_actual:
                 grupo_actual = seccion.grupo
                 rotulo = etiqueta(seccion.grupo, "Mayusculas")
@@ -223,7 +223,7 @@ class VentanaBase(QMainWindow):
         self.contenido = QStackedWidget()
         self.barra = BarraEstado()
         self._paginas: dict[str, QWidget] = {}
-        self._secciones = {s.clave: s for s in secciones_de(sesion.usuario)}
+        self._secciones = {s.clave: s for s in MENUS[sesion.usuario.rol]}
 
         zona = QWidget()
         zona.setObjectName("Fondo")
@@ -250,7 +250,7 @@ class VentanaBase(QMainWindow):
 
         self.menu.seleccionada.connect(self.mostrar)
         self.menu.cerrar_sesion.connect(self.cierre_pedido)
-        self.mostrar(secciones_de(sesion.usuario)[0].clave)
+        self.mostrar(MENUS[sesion.usuario.rol][0].clave)
         self.actualizar_estado()
         self._ajustar_a_ancho()
 
