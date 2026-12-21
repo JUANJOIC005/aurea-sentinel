@@ -111,14 +111,14 @@ def test_el_simulador_guarda_lecturas_de_los_36_sensores(conexion):
     destino = DestinoBaseDeDatos(config.RUTA_BD)
     try:
         sensores = destino.sensores()
-        assert len(sensores) == 40
+        assert len(sensores) == 36
         reloj = iter(datetime(2026, 11, 1, 10, 0, tzinfo=timezone.utc) + timedelta(seconds=5 * i) for i in range(3))
         ejecutar(destino, sensores, 5.0, 3, semilla=42, dormir=lambda _: None, reloj=lambda: next(reloj))
     finally:
         destino.cerrar()
     fila = conexion.execute("SELECT count(*) AS n, count(DISTINCT sensor_id) AS sensores,"
                             " count(DISTINCT instante) AS instantes FROM lectura").fetchone()
-    assert (fila["n"], fila["sensores"], fila["instantes"]) == (120, 40, 3)
+    assert (fila["n"], fila["sensores"], fila["instantes"]) == (108, 36, 3)
 
 
 def test_las_lecturas_guardadas_estan_en_su_rango_fisico(conexion):
@@ -142,4 +142,4 @@ def test_repetir_un_instante_no_duplica_lecturas(conexion):
         ejecutar(destino, destino.sensores(), 5.0, 2, semilla=1, dormir=lambda _: None, reloj=lambda: fijo)
     finally:
         destino.cerrar()
-    assert conexion.execute("SELECT count(*) AS n FROM lectura").fetchone()["n"] == 40
+    assert conexion.execute("SELECT count(*) AS n FROM lectura").fetchone()["n"] == 36

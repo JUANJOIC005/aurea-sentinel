@@ -68,7 +68,7 @@ def _sensores(conn, acceso: Acceso, tag: str | None = None) -> list[dict]:
     if tag:
         sql += " AND s.tag = ?"
         params.append(tag)
-    return conn.execute(sql + " ORDER BY s.area_id, s.id", params).fetchall()
+    return conn.execute(sql + " ORDER BY s.id", params).fetchall()
 
 
 def _sensor_o_prohibido(conn, acceso: Acceso, tag: str, recurso: str, accion: str) -> dict:
@@ -138,7 +138,7 @@ def _agregado_por_area(conn, ahora: datetime) -> dict:
     """Para el Auditor: cuántos sensores de cada área están en rango, en aviso o en alarma. Sin valores sueltos."""
     areas = {}
     for s in conn.execute(f"SELECT {COLUMNAS_SENSOR} FROM sensor s JOIN area a ON a.id = s.area_id"
-                          f" WHERE s.activo = 1 ORDER BY s.area_id, s.id").fetchall():
+                          f" WHERE s.activo = 1 ORDER BY s.id").fetchall():
         estado = _tarjeta(conn, s, ahora)["estado"]
         fila = areas.setdefault(s["area_codigo"], {"area": {"codigo": s["area_codigo"], "nombre": s["area_nombre"]},
                                                    "sensores": 0, "normal": 0, "aviso": 0, "alarma": 0,
@@ -255,7 +255,7 @@ def equipo(acceso: Acceso = Depends(requiere("equipo", "ver"))):
         for t in tecnicos:
             t["sensores"] = [f["tag"] for f in conn.execute(
                 "SELECT s.tag FROM asignacion_sensor x JOIN sensor s ON s.id = x.sensor_id"
-                " WHERE x.tecnico_id = ? ORDER BY s.area_id, s.id", (t["id"],))]
+                " WHERE x.tecnico_id = ? ORDER BY s.id", (t["id"],))]
             t["ultimo_acceso"] = _iso(t["ultimo_acceso"])
             cuenta = conn.execute("SELECT count(*) AS abiertas, coalesce(sum(estado = 'en_curso'), 0) AS en_curso"
                                   " FROM tarea WHERE asignada_a = ? AND estado <> 'hecha'", (t["id"],)).fetchone()
@@ -274,5 +274,5 @@ def inventario(acceso: Acceso = Depends(requiere("sensores", "ver"))):
     """Inventario completo, solo lectura (Auditor y Administrador)."""
     with db.conexion() as conn:
         filas = conn.execute(f"SELECT {COLUMNAS_SENSOR} FROM sensor s JOIN area a ON a.id = s.area_id"
-                             f" ORDER BY s.area_id, s.id").fetchall()
+                             f" ORDER BY s.id").fetchall()
     return {"sensores": [_ficha(s) | {"activo": bool(s["activo"])} for s in filas]}

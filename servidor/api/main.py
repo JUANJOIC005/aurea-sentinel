@@ -4,7 +4,7 @@
 """
 from fastapi import FastAPI
 
-from . import administracion, auth, control_acceso, cumplimiento, datos, errores, ingesta, publico, registro, segundo_factor, trabajo
+from . import administracion, auth, cumplimiento, datos, errores, ingesta, publico, registro, segundo_factor, trabajo
 
 app = FastAPI(title="AUREA Sentinel", version="0.4.0")
 errores.instalar(app)
@@ -17,7 +17,6 @@ app.include_router(trabajo.router)
 app.include_router(registro.router)
 app.include_router(administracion.router)
 app.include_router(cumplimiento.router)
-app.include_router(control_acceso.router)
 
 
 @app.get("/salud")
