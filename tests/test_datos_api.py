@@ -239,7 +239,7 @@ def test_el_supervisor_ve_a_sus_tecnicos_con_sus_sensores(central, pedir):
 def test_el_inventario_es_para_auditor_y_administrador_y_de_solo_lectura(central, pedir, api, entrar):
     for nombre in ("beatriz", "alvaro"):
         datos = pedir(nombre, "/sensores").json()["sensores"]
-        assert len(datos) == 40 and datos[0]["umbrales"]["aviso_alto"] == 327.0
+        assert len(datos) == 36 and datos[0]["umbrales"]["aviso_alto"] == 327.0
     token, _ = entrar(CORREOS["beatriz"])
     r = api.post("/sensores", headers={"Authorization": f"Bearer {token}"}, json={})
     assert r.status_code == 405

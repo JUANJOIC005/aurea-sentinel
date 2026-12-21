@@ -10,13 +10,13 @@ def valores(conexion):
     return [tuple(f.values()) for f in conexion.execute("SELECT sensor_id, instante, valor FROM lectura ORDER BY 1, 2")]
 
 
-def test_30_dias_de_lecturas_de_los_40_sensores(conexion):
+def test_30_dias_de_lecturas_de_los_36_sensores(conexion):
     resultado = historico.cargar(conexion, dias=30, hasta=FIN)
     pasos = 30 * 288 + 1                                           # una cada 5 minutos
-    assert resultado["sensores"] == 40 and resultado["lecturas"] == 40 * pasos
+    assert resultado["sensores"] == 36 and resultado["lecturas"] == 36 * pasos
     fila = conexion.execute("SELECT count(*) AS n, count(DISTINCT sensor_id) AS s, min(instante) AS desde,"
                             " max(instante) AS hasta FROM lectura").fetchone()
-    assert (fila["n"], fila["s"]) == (40 * pasos, 40)
+    assert (fila["n"], fila["s"]) == (36 * pasos, 36)
     assert (fila["desde"], fila["hasta"]) == ("2026-10-11 12:00:00", "2026-11-10 12:00:00")
 
 
@@ -70,7 +70,7 @@ def test_la_primera_vez_la_aplicacion_carga_30_dias_de_historico(conexion, monke
     conexion.execute("DELETE FROM usuario")
     conexion.commit()
     assert local.preparar_base_de_datos() is True
-    assert conexion.execute("SELECT count(*) AS n FROM lectura").fetchone()["n"] > 40 * 8000
+    assert conexion.execute("SELECT count(*) AS n FROM lectura").fetchone()["n"] > 36 * 8000
     assert conexion.execute("SELECT count(*) AS n FROM usuario").fetchone()["n"] == len(datos_demo.PERSONAS)
     n = conexion.execute("SELECT count(*) AS n FROM lectura").fetchone()["n"]
     assert local.preparar_base_de_datos() is False                 # la segunda vez no vuelve a cargar nada

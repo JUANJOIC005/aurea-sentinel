@@ -36,17 +36,3 @@ MENUS: dict[str, list[Seccion]] = {
         Seccion("registro", "Mi actividad", "informe", "ADMINISTRACIÓN", "11", "Sprint 4 · T19"),
     ],
 }
-
-# Control del acceso principal (cámara CAM-01 y barrera). Lo ven el Auditor, el Administrador y, entre los
-# supervisores, solo el de A9 (seguridad); el resto de supervisores y los técnicos no lo tienen en el menú.
-ACCESO = Seccion("acceso", "Control de acceso", "camara", "SEGURIDAD", "14", "Sprint 4")
-AREA_ACCESO = "A9"
-
-
-def secciones_de(usuario) -> list[Seccion]:
-    """Menú de una persona concreta: el de su rol y, si le corresponde, el control de acceso."""
-    secciones = list(MENUS[usuario.rol])
-    if usuario.rol in ("auditor", "administrador") or (
-            usuario.rol == "supervisor" and usuario.area is not None and usuario.area.codigo == AREA_ACCESO):
-        secciones.append(ACCESO)
-    return secciones
